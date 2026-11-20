@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ego_canvas">#EAF6FF</color>
+    <color name="ego_surface">#FFFFFF</color>
+    <color name="ego_text">#183042</color>
+    <color name="ego_muted">#6D8394</color>
+    <color name="ego_border">#DEE4EF</color>
+    <color name="ego_primary">#0879FF</color>
+    <color name="ego_primary_pressed">#0066DD</color>
+    <color name="ego_primary_soft">#E9F4FF</color>
+    <color name="ego_stop">#E84343</color>
+    <color name="ego_stop_soft">#FFF0F0</color>
+    <color name="ego_disabled">#E8ECF3</color>
+    <color name="ego_disabled_text">#7D8798</color>
+    <color name="ego_preview">#101B2E</color>
+</resources>

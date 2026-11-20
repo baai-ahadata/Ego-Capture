@@ -1,0 +1,41 @@
+{
+  "status": "LOCAL_REVIEW_NOT_PUBLISHED",
+  "suite": "headband-suite-20261115.zip",
+  "root": "Ego-Headband-Project-20261115",
+  "versions": {
+    "date": "2026-11-15",
+    "status": "LOCAL_REVIEW_NOT_PUBLISHED",
+    "android": {
+      "versionCode": 20,
+      "versionName": "0.3.9-english-default",
+      "build_source_commit": "2cfe1d7b8ceac0884c5547eaec9e0044ef9563a5",
+      "branch": "feat/english-default-code20",
+      "apk": "Ego-Capture-code20-debug.apk",
+      "sha256": "04be1bd2231b9c3efd18e127e481c967d81d8370df42563163f70597d3804ddd",
+      "signing": "Android Debug; same certificate as code19",
+      "junit_passed": 46
+    },
+    "calibration": {
+      "page_version": "20261115-PROCESS-WAIT",
+      "source_commit": "00f59074d9362f75609674ac56868a26608f544f",
+      "small_installer_sha256": "7e1bf5e09fc3452c99bdc09ce410a746ba2432e79ce97d95578bfa1411f96f9d",
+      "environment_sha256": "c8b384bd84448a46aa8c939a522840afb62c73351ef47ce81628123ecb69c2c1",
+      "runtime_tested_commit": "ba97dccc97045f6b00a9e4ec4da17b63811e3afd",
+      "subsequent_change": "README-only refresh; application code unchanged"
+    },
+    "workflow_checks": {
+      "camera": "Existing BAG to YAML/PDF/TXT; real 78.90s",
+      "imu": "Existing short CSV/JSON to analysis/report; no complete candidate YAML",
+      "camera_imu": "Existing BAG + camera YAML + experimental IMU YAML to joint YAML/PDF/TXT; real 185.71s"
+    },
+    "not_claimed": [
+      "clean-machine installation of final candidate",
+      "accepted complete IMU noise parameters",
+      "hardware synchronization",
+      "universal legacy input compatibility",
+      "production signing",
+      "public release"
+    ]
+  },
+  "suite_hash_location": "External matching .sha256; not embedded recursively in itself"
+}
