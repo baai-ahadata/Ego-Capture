@@ -4,6 +4,8 @@
 
 [English](README.md) · [详细介绍往下看 ↓](#详细介绍)
 
+[硬件材料与两版打印文件 ↓](#材料清单与采购)
+
 ## 快速上手：手机采集
 
 准备支持 USB Host / OTG 的 Android 12+、arm64 手机，以及配套头环。
@@ -72,7 +74,102 @@
 
 头环视频输入为 3840×1080 MJPEG，左右各 1920×1080；IMU 来自头环 UVC 扩展单元（XU），不是手机内置 IMU。主板移动后，相机–IMU 外参可能改变；单次联合录制中必须保持刚性连接。
 
-装配、连接、供电与空间准备见 [硬件准备 README（Hardware Setup）](docs/hardware/README.zh-CN.md)。本项目的双目 USB 工作流与 Orange Pi 四相机 / ROS 采集工作流分别维护。
+本项目的双目 USB 工作流与 Orange Pi 四相机 / ROS 采集工作流分别维护。
+
+### 材料清单与采购
+
+| 材料 | 数量 | 准备说明 |
+|---|---:|---|
+| YLX-2UQ2 左右相机模组 | 2 | 采购时确认左、右相机与主板配套 |
+| 带 IMU 的 2UQ2 主板 | 1 | 确认固件支持 USB UVC 双目视频和 UVC XU 的 IMU 数据 |
+| 配套相机排线 | 2 | 确认长度、触点方向和连接器规格 |
+| 3D 打印内外壳 | 各 1 | 选 1116 方形或 25° 环形，两件使用同一版 |
+| 相机和主板固定件、合壳固定件 | 1 套 | 按实物螺丝孔和支柱配齐，尺寸以打印件和实际主板为准 |
+| 头带与 USB 数据线 | 各 1 | 头带需与外壳固定点匹配；手机端支持 USB Host / OTG，线材需支持数据传输 |
+
+询价时请厂商确认主板、两颗相机、两条排线是否包含在报价里，并确认 3840 × 1080 MJPEG 双目输出、UVC XU IMU 和适用固件。[迎龙鑫官网](https://ylxzn.com/) · [YLX-2UQ2 产品询价页](https://chanpin.gongchang.com/show/906649336/) · [邮件询价](mailto:yinglongxin@ylxzn.com)
+
+### 两种外壳的 3D 打印文件
+
+这是 2026 年 12 月 8 日版打印文件。选择同一版本的内、外壳配套打印，首次装配按手上的板卡和打印件实测配合。
+
+[下载完整 STEP / STL 压缩包](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 校验文件](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [GitHub Release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
+
+| 版本 | ZIP 中的文件夹 | 文件内容 |
+|---|---|---|
+| **[1116 方形下载](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip)** | `1116方形_恢复原圆孔` | 内壳（后盖）和恢复原圆孔的外壳，各有 STEP 和 STL |
+| **[25° 环形下载](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip)** | `25度环形_摄像头内嵌支座` | 内壳和带摄像头内嵌支座的外壳，各有 STEP 和 STL |
+
+1. 解压后选同一版本的内、外壳。切片直接导入 STL，修改设计时使用 STEP。
+2. 切片单位用毫米，预览镜头孔、主板固定柱、USB-C 开口和合壳边缘。先试装确认螺丝、排线和接口位置，再固定部件。
+3. 装配前断开电源。插拔排线时核对触点方向和连接器锁扣；合壳时留出排线弯曲空间。
+4. 装好后连接手机，分别遮挡佩戴者左、右镜头，核对对应预览，两路画面都应持续更新。相机位置或角度改过后，重新做双目标定和相机–IMU 联合标定。
+
+### 1116 方形头环装配实拍
+
+**选配建议。** 方形版可搭配带俯仰调节座的运动相机头戴或头带。选购前核对调节座与外壳固定点的尺寸和固定方式。试戴后打开 Ego Capture 的双目预览，轻调**整个方形外壳**的朝向，直到两路画面都能看清正前方和需要采集的下方区域。锁紧后低头、转头检查是否松动，并让 USB 线避开镜头和佩戴者视线。
+
+#### 1. 备齐材料
+
+将本版前壳和后盖、双目模组、两条配套排线、固定件、头带和 USB 数据线摆齐。核对镜头圆孔和固定柱，装配期间保持断电。
+
+<a href="docs/assets/assembly/square-1.jpg"><img src="docs/assets/assembly/square-1.jpg" width="360" alt="备齐材料"></a>
+
+#### 2. 把主板固定到后盖
+
+将主板对齐后盖内侧的固定点并锁紧，预先比对 USB-C 接口与壳体开口。两条排线先按配套触点方向插好、扣紧，先保留两颗相机的活动空间。
+
+<a href="docs/assets/assembly/square-2.jpg"><img src="docs/assets/assembly/square-2.jpg" width="360" alt="把主板固定到后盖"></a>
+
+#### 3. 把左右相机装入前壳
+
+从前壳内侧将左右相机对准各自圆孔，按安装孔固定。确认镜头朝外，板件不会晃动；给后盖预留一段打开时不会拉紧的排线。
+
+<a href="docs/assets/assembly/square-3.jpg"><img src="docs/assets/assembly/square-3.jpg" width="360" alt="把左右相机装入前壳"></a>
+
+#### 4. 从侧面检查走线
+
+合壳前从侧面看排线是否自然弯曲，并检查后盖与壳内零件之间有无干涉。把线从壳边和螺丝柱旁让开，避免夹线。
+
+<a href="docs/assets/assembly/square-4.jpg"><img src="docs/assets/assembly/square-4.jpg" width="360" alt="从侧面检查走线"></a>
+
+#### 5. 试合后盖并核对接口
+
+慢慢将后盖放到外壳上，确认能自然贴合；用 USB-C 插头试对开口，确认有插拔空间。若后盖顶起，打开重新整理走线。
+
+<a href="docs/assets/assembly/square-5.jpg"><img src="docs/assets/assembly/square-5.jpg" width="360" alt="试合后盖并核对接口"></a>
+
+#### 6. 固定后盖并试拍
+
+固定合壳件、装好头带，再用 USB 数据线连接手机。打开 Ego Capture，分别遮挡佩戴者左、右镜头，确认对应预览发生变化，两路都能持续更新。
+
+<a href="docs/assets/assembly/square-6.jpg"><img src="docs/assets/assembly/square-6.jpg" width="360" alt="固定后盖并试拍"></a>
+
+### 25° 环形头环装配实拍
+
+#### 1. 准备环形内外壳和双目套件
+
+确认内外壳都来自 25° 环形版。摆好双目模组、主板、固定件、头带和 USB 数据线，装配期间保持断电。
+
+<a href="docs/assets/assembly/ring-1.jpg"><img src="docs/assets/assembly/ring-1.jpg" width="360" alt="准备环形内外壳和双目套件"></a>
+
+#### 2. 定位主板并布置排线
+
+把主板固定在环形壳体中部对应位置，将两条排线分别引向两侧摄像头支座。核对触点、锁扣与 USB-C 接口空间，排线保留自然弯曲余量。
+
+<a href="docs/assets/assembly/ring-2.jpg"><img src="docs/assets/assembly/ring-2.jpg" width="360" alt="定位主板并布置排线"></a>
+
+#### 3. 把两颗相机固定在内嵌支座
+
+将两颗相机分别装入两侧支座，确认镜头朝向对应开口、固定后不会移动。合盖前确认排线绕过螺丝柱，镜头视野没有被壳边挡住。
+
+<a href="docs/assets/assembly/ring-3.jpg"><img src="docs/assets/assembly/ring-3.jpg" width="360" alt="把两颗相机固定在内嵌支座"></a>
+
+#### 4. 合壳并检查双目画面
+
+确认合盖不夹排线，再固定外壳和头带。连接手机，依次遮挡左右镜头，核对预览通道；试戴时一并检查向下视野和走线。
+
+<a href="docs/assets/assembly/ring-4.jpg"><img src="docs/assets/assembly/ring-4.jpg" width="360" alt="合壳并检查双目画面"></a>
 
 ## 3 直接下载安装包（Download Installers）
 

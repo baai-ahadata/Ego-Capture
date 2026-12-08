@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md) · [Detailed guides ↓](#detailed-guides)
 
+[Hardware and 3D printing ↓](#bill-of-materials-and-sourcing)
+
 ## Quick start: phone capture
 
 Use an Android 12+ / arm64 phone with USB Host / OTG and the matching headband.
@@ -63,7 +65,102 @@ Phone capture and Linux calibration are separate entry points. Ordinary phone re
 | Calibration computer | Ubuntu 22.04 / 24.04 desktop, x86_64, network and sudo access; 22.04 has new-machine evidence, 24.04 lacks equivalent hardware coverage |
 | Target | Flat AprilGrid for Camera and Camera–IMU; not needed for stationary IMU |
 
-Disconnect power before adjusting cables. Secure the mainboard and both cameras so they cannot move relative to each other during joint recording. Re-taping the board may change camera–IMU extrinsics. See [Hardware Setup README](docs/hardware/README.md).
+Disconnect power before adjusting cables. Secure the mainboard and both cameras so they cannot move relative to each other during joint recording. Re-taping the board may change camera–IMU extrinsics.
+
+### Bill of materials and sourcing
+
+| Item | Qty | What to check |
+|---|---:|---|
+| YLX-2UQ2 camera modules | 2 | Confirm that the left and right cameras match the board |
+| 2UQ2 mainboard with IMU | 1 | Confirm stereo USB UVC video and IMU data over a UVC extension unit |
+| Compatible camera ribbon cables | 2 | Confirm cable length, connector and contact orientation |
+| Printed inner and outer shells | 1 each | Use matching parts from either the 1116 rectangular or the 25° curved design |
+| Camera, board and shell fasteners | 1 set | Match the hardware and printed mounting points |
+| Head strap and USB data cable | 1 each | Match the strap to the shell and use a data-capable cable with a USB Host / OTG phone |
+
+Ask the supplier to confirm the board, camera pair, cables and applicable firmware, including 3840 × 1080 MJPEG stereo output and IMU over UVC XU. [YLX website](https://ylxzn.com/) · [YLX-2UQ2 inquiry page](https://chanpin.gongchang.com/show/906649336/) · [Email YLX](mailto:yinglongxin@ylxzn.com)
+
+### 3D-printable enclosures
+
+These files are the December 8, 2026 revision. Print the matching inner and outer parts and test the fit with your own boards.
+
+[Download all STEP and STL files](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 checksum](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [GitHub release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
+
+| Design | Folder inside the ZIP | Contents |
+|---|---|---|
+| **[1116 rectangular download](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip)** | `1116方形_恢复原圆孔` | Inner shell (rear cover) and outer shell with the restored round openings, both in STEP and STL |
+| **[25° curved download](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip)** | `25度环形_摄像头内嵌支座` | Inner shell and outer shell with recessed camera mounts, both in STEP and STL |
+
+1. Choose matching inner and outer parts. Import STL files directly into the slicer, or edit the STEP files in CAD.
+2. Use millimetres. Inspect the lens openings, board mounts, USB-C cutout and mating surfaces in the slicer. Test the fastener fit and connector clearance before final assembly.
+3. Disconnect power before attaching ribbon cables. Confirm the contacts and latches and leave room for the cables to bend when the cover closes.
+4. Connect the assembled unit to an Android phone. Cover each lens in turn and check that the corresponding wearer-left or wearer-right preview responds and both previews resume updating. Recalibrate stereo and camera–IMU after changing camera geometry.
+
+### 1116 rectangular assembly
+
+**Optional mount.** A sports camera head strap with a tilt-adjustable mount can help position the rectangular enclosure. Check the mount dimensions and attachment method against the enclosure before buying. With both live views open in Ego Capture, tilt the **whole enclosure** until both cameras cover the forward view and the area below that you need to record. Lock the mount, look down and turn your head to check for movement, and route the USB cable clear of the lenses and your line of sight.
+
+#### 1. Lay out the parts
+
+Set out the matching front shell and rear cover, stereo hardware, two compatible ribbons, fasteners, strap and USB data cable. Check the round lens openings and mounts and keep power disconnected during assembly.
+
+<a href="docs/assets/assembly/square-1.jpg"><img src="docs/assets/assembly/square-1.jpg" width="360" alt="Lay out the parts"></a>
+
+#### 2. Mount the mainboard to the rear cover
+
+Align and fasten the board to the rear cover. Check the USB-C opening alignment. Insert and latch both ribbons in the matching contact orientation while leaving the cameras free to position.
+
+<a href="docs/assets/assembly/square-2.jpg"><img src="docs/assets/assembly/square-2.jpg" width="360" alt="Mount the mainboard to the rear cover"></a>
+
+#### 3. Fit both cameras in the front shell
+
+Align each camera with its lens opening and fasten it inside the front shell. Confirm the lenses face outward and leave enough ribbon slack to open the cover without pulling on the connectors.
+
+<a href="docs/assets/assembly/square-3.jpg"><img src="docs/assets/assembly/square-3.jpg" width="360" alt="Fit both cameras in the front shell"></a>
+
+#### 4. Check cable routing from the side
+
+Before closing, make sure the ribbons bend naturally and the cover clears the components. Keep the cables away from shell edges and screw posts.
+
+<a href="docs/assets/assembly/square-4.jpg"><img src="docs/assets/assembly/square-4.jpg" width="360" alt="Check cable routing from the side"></a>
+
+#### 5. Test the cover and connector clearance
+
+Lower the cover gently and check that it seats without force. Check USB-C plug clearance. If the cover lifts or binds, reopen it and reroute the cables.
+
+<a href="docs/assets/assembly/square-5.jpg"><img src="docs/assets/assembly/square-5.jpg" width="360" alt="Test the cover and connector clearance"></a>
+
+#### 6. Secure the cover and test capture
+
+Fasten the cover and strap, then connect the phone with the USB data cable. Open Ego Capture, cover each lens in turn and check that the corresponding wearer-left or wearer-right live view responds.
+
+<a href="docs/assets/assembly/square-6.jpg"><img src="docs/assets/assembly/square-6.jpg" width="360" alt="Secure the cover and test capture"></a>
+
+### 25° curved assembly
+
+#### 1. Lay out the curved shells and stereo kit
+
+Use matching inner and outer shells from the 25° curved design. Set out the cameras, board, fasteners, strap and USB data cable and keep power disconnected during assembly.
+
+<a href="docs/assets/assembly/ring-1.jpg"><img src="docs/assets/assembly/ring-1.jpg" width="360" alt="Lay out the curved shells and stereo kit"></a>
+
+#### 2. Locate the mainboard and route the ribbons
+
+Secure the mainboard at its mounting position in the middle of the shell. Guide one ribbon to each camera mount. Check connector latches and USB-C clearance, leaving slack for smooth cable bends.
+
+<a href="docs/assets/assembly/ring-2.jpg"><img src="docs/assets/assembly/ring-2.jpg" width="360" alt="Locate the mainboard and route the ribbons"></a>
+
+#### 3. Fit both cameras in their recessed mounts
+
+Secure each camera in its own mount with the lens facing the corresponding opening. Check that the shell does not obstruct the lenses and the ribbons clear the screw posts.
+
+<a href="docs/assets/assembly/ring-3.jpg"><img src="docs/assets/assembly/ring-3.jpg" width="360" alt="Fit both cameras in their recessed mounts"></a>
+
+#### 4. Close the shell and check both previews
+
+Check for pinched cables, then secure the shell and strap. Connect the phone and cover each lens in turn to verify the two previews. Check the downward view and cable routing while wearing the headband.
+
+<a href="docs/assets/assembly/ring-4.jpg"><img src="docs/assets/assembly/ring-4.jpg" width="360" alt="Close the shell and check both previews"></a>
 
 ## 3 Get software and files
 
