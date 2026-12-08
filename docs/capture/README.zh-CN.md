@@ -1,6 +1,6 @@
 [English](README.md)
 
-> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[项目下载说明](../releases/README.zh-CN.md)。
+> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[项目下载说明](../../README.zh-CN.md#下载校验和安装-code20)。
 
 # 数据采集 App 使用教程（Data Capture App README）
 
@@ -55,7 +55,7 @@
 
 ### 用手机浏览器一步一步下载
 
-1. **在安卓手机上**打开[code20 APK 发布页](https://github.com/EgoOneLabs/Ego-Capture/releases/tag/v0.3.9-code20)。向下找到 **Assets**，折叠时点它左侧的小三角。
+1. 在安卓手机上按[首页 APK 下载和校验说明](../../README.zh-CN.md#下载校验和安装-code20)获取安装包。
 2. 点文件名 **Ego-Capture-code20-debug.apk**。如果只下载这个 App，就选这个 APK。`Source code (zip)` 用于开发，无法点击安装成手机 App。
 3. 等浏览器下载完成。进入手机的“文件管理 → 下载”，或者点浏览器下载通知，再点击这个 APK。不同手机菜单名称可能略有差异。
 4. 若提示不允许此来源安装，按提示进入设置，允许刚才使用的浏览器或文件管理器安装，再返回安装页面。调试签名版本的系统提示可能因手机品牌而不同，先核对下载页、文件名和版本。
@@ -64,7 +64,7 @@
 
 **本步检查点**：App 能打开，左右两路都能看到持续变化的画面。未满足时先看第 8 节排障，再录制。
 
-[当前下载与校验说明](../releases/README.zh-CN.md)
+[当前下载与校验说明](../../README.zh-CN.md#下载校验和安装-code20)
 
 使用 Linux 和 ADB 安装是可选方式。先在手机启用开发者选项和 USB 调试，再连接电脑并允许调试授权：
 
@@ -162,30 +162,7 @@ adb shell ls /sdcard/Android/data/com.egouvc.phone/files/data/test_first
 
 ### 复制完整录制
 
-确认电脑连接正常后，复制完整数据目录：
-
-```bash
-# Linux 电脑：手机连接电脑，已允许 USB 调试
-(
-  set -euo pipefail
-  mkdir -p "$HOME/EgoCapture-backup"
-  adb pull /sdcard/Android/data/com.egouvc.phone/files/data \
-    "$HOME/EgoCapture-backup/"
-  adb pull /sdcard/Android/data/com.egouvc.phone/files/episodes \
-    "$HOME/EgoCapture-backup/"
-  xdg-open "$HOME/EgoCapture-backup"
-)
-```
-
-数据很多时，可只复制本次任务目录。把下面路径中的任务名改成实际值：
-
-```bash
-# 【每次修改】task001 改为本次任务名称
-adb pull /sdcard/Android/data/com.egouvc.phone/files/data/task001 \
-  "$HOME/EgoCapture-backup/"
-```
-
-先检查电脑上的完整目录，确认视频可播放、文件数和容量合理，再决定是否删除手机副本。不要只拷 MKV；时间文件、IMU、音频说明与 `meta.json` 必须一起留存。
+按[首页的拷贝与核对步骤](../../README.zh-CN.md#拷贝并核对会话)备份正式会话和原始 Episode。
 
 ## 6 怎么确认这次保存完成
 
@@ -208,15 +185,7 @@ ffmpeg -v error -i "$SESSION/videos/right.mkv" -f null -
 
 ## 7 标定文件如何随采集保存
 
-若维护者需要随会话附带参数，应先把本台设备对应文件放入手机应用的 `files/calibrations/`。有文件时导出器会复制该目录，但不会自动生成、匹配设备或验收这些参数。
-
-```bash
-# Linux 电脑；当前目录已有本台设备的 calibrations 文件夹
-adb shell mkdir -p /sdcard/Android/data/com.egouvc.phone/files/calibrations
-adb push calibrations/. /sdcard/Android/data/com.egouvc.phone/files/calibrations/
-```
-
-先核对文件属于同一套装配，再录一小段确认正式会话确实包含副本。主板重新粘接后可能需要更新 Camera–IMU 外参；仅主板位置变动不意味着相机成像参数和静止噪声一定要重录。
+请参照[首页会话备份与标定参数导入说明](../../README.zh-CN.md#拷贝并核对会话)。
 
 ## 8 常见问题
 

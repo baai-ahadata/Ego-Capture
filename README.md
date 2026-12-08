@@ -1,59 +1,14 @@
 # Ego Capture
 
-**[Android APK and availability](docs/releases/README.md)** · **[Download Linux Installer](docs/releases/README.md)**
+Manual for the 2UQ2 stereo USB headband. Use an Android phone to capture and export sessions, or connect the headband directly to Ubuntu for calibration. You can make a first phone recording before calibrating.
 
-[简体中文](README.zh-CN.md) · [Detailed guides ↓](#detailed-guides)
-
-[Hardware and 3D printing ↓](#bill-of-materials-and-sourcing)
-
-## Quick start: phone capture
-
-Use an Android 12+ / arm64 phone with USB Host / OTG and the matching headband.
-
-<a href="docs/assets/capture-phone-ready-zh.png"><img src="docs/assets/capture-phone-ready-zh.png" width="280" alt="Ego Capture phone screen: stereo preview, task, device ID, frame rate, recording buttons and save location"></a>
-
-*Real phone screen; Chinese labels are explained below. Code20 starts in English and includes a language switch.*
-
-1. **Install and connect.** Get the APK from **Android APK and availability** above. Install it, connect the headband by USB and allow the requested app/USB permissions. Both previews (**左画面 / 右画面**, left / right) should keep updating.
-2. **Set up a short test.** Enter **Task name / 任务名称** and **Device ID / 设备编号**. Choose **Target frame rate / 目标保存帧率**; try `30 FPS` first.
-3. **Record, then save.** Tap **Start capture / 开始采集**, record 20–30 seconds, then tap **Stop and save / 停止并保存**.
-4. **Keep the result.** Wait for **Save location / 保存位置** to show the session path before unplugging. Copy the **whole session folder**, including video, IMU, timestamps and metadata.
-
-[Full phone tutorial: installation, export and troubleshooting →](docs/capture/README.md)
-
-## Quick start: Linux calibration
-
-Use the Linux tool when you need calibration. Ordinary phone capture can start independently.
-
-<a href="docs/assets/calibration-quickstart.png"><img src="docs/assets/calibration-quickstart.png" width="700" alt="Linux calibration tool: stereo preview and start button above module, operation, device and measured target settings"></a>
-
-*Real frame from the project owner's Camera tutorial. Click either image to enlarge. The board dimensions shown belong to this example; measure your own board.*
-
-1. **Install and open.** Follow **Download Linux Installer** above: download and verify `camera.zip`, extract it and run `bash camera.run` as your normal user in the extracted folder. System dependency setup may request sudo and internet access. Connect the headband directly to the Linux computer.
-2. **Choose the task.** **Calibration type / 标定类型** selects Camera, IMU or Camera–IMU. **Operation / 操作** selects live recording or calculation from an existing recording. Check **Device ID / 设备编号** and, for Camera / Camera–IMU, the measured target settings under **Before starting / 开始前核对**.
-3. **Record or import.** Use the recording button under the previews, or select the existing data. Follow the movement instructions for your module:
-
-| Module | What to do |
-|---|---|
-| **Camera / 相机** | Keep the headband still; move and tilt the target through both views. Keep `camera-camchain.yaml` after calculation. |
-| **IMU / 静止噪声** | Keep the headband completely still. Plan 2–3 hours for noise recording, or import an existing recording. A complete noise YAML requires sufficient data and a successful fit. |
-| **Camera–IMU / 联合** | Keep the target still; rotate and translate the whole headband. Calculation also needs the Camera YAML and an applicable IMU-noise YAML. |
-
-4. **Check and save.** Wait for calculation to finish. Open the displayed result folder and retain the YAML files, reports and recording together. Review the report before using the parameters.
-
-[Full calibration tutorial: target setup, two YAML inputs and troubleshooting →](docs/calibration/README.md)
-
----
-
-## Detailed guides
-
-Continue below for hardware, installation, file formats and validation limits.
+[简体中文](README.zh-CN.md) · [Hardware and printing](#2-hardware-preparation) · [Android capture](#3-android-capture) · [Linux calibration](#4-linux-calibration) · [Development and troubleshooting](#5-development-and-troubleshooting)
 
 ## 1 Start here
 
-Prepare hardware → get software and documentation → print a target if calibrating → install and make a short recording → capture or calibrate → inspect and back up results.
-
-Phone capture and Linux calibration are separate entry points. Ordinary phone recording does not require prior calibration or the Linux tool. If your dataset needs device-specific calibration, complete the relevant calibration, copy the applicable parameters to the phone and then record the dataset.
+1. Prepare the stereo kit, print one matching pair of shells and assemble the headband.
+2. Install the Android APK, make a 20–30 second recording, copy it to a computer and check the output.
+3. For device-specific calibration, print and measure the AprilGrid, install the Linux tool, run the required modules, and review and retain their results.
 
 ## 2 Hardware preparation
 
@@ -82,7 +37,7 @@ Ask the supplier to confirm the board, camera pair, cables and applicable firmwa
 
 ### 3D-printable enclosures
 
-These files are the December 8, 2026 revision. Print the matching inner and outer parts and test the fit with your own boards.
+**Trial-fit revision. Physical fit still needs verification.** These files are the December 8, 2026 revision. Print matching inner and outer parts and test their fit with your own boards.
 
 [Download all STEP and STL files](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 checksum](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [GitHub release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
 
@@ -95,6 +50,14 @@ These files are the December 8, 2026 revision. Print the matching inner and oute
 2. Use millimetres. Inspect the lens openings, board mounts, USB-C cutout and mating surfaces in the slicer. Test the fastener fit and connector clearance before final assembly.
 3. Disconnect power before attaching ribbon cables. Confirm the contacts and latches and leave room for the cables to bend when the cover closes.
 4. Connect the assembled unit to an Android phone. Cover each lens in turn and check that the corresponding wearer-left or wearer-right preview responds and both previews resume updating. Recalibrate stereo and camera–IMU after changing camera geometry.
+
+Keep the hardware ZIPs and the release checksum file in the same directory. With a single split ZIP, the command skips absent files. Check that the selected ZIP reports OK.
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS
+```
+
+The reference USB ID is `1bcf:0b15`. Confirm that board firmware, both camera modules, ribbon orientation and pinout match the kit. Confirm scale in the slicer, then test-fit the parts and check both lens openings, USB access and shell alignment before securing the cameras and mainboard.
 
 ### 1116 rectangular assembly
 
@@ -162,86 +125,182 @@ Check for pinched cables, then secure the shell and strap. Connect the phone and
 
 <a href="docs/assets/assembly/ring-4.jpg"><img src="docs/assets/assembly/ring-4.jpg" width="360" alt="Close the shell and check both previews"></a>
 
-## 3 Get software and files
+## 3 Android capture
 
-Phone-only users need `Ego-Capture-code20-debug.apk` from the public code20 pre-release. Public availability and older-version links are maintained in [Release Downloads](docs/releases/README.md). A Source code ZIP is not an APK. Ordinary APK installation needs no Android build tools.
+### Download, verify and install code20
 
-For Linux calibration, download `camera.zip` from the Release described in [Release Downloads](docs/releases/README.md). It contains the calibration application and Kalibr image. Guides and targets are available in this repository; the Android APK has its own release. Ordinary users do not need to clone or compile this repository. Download target files from the calibration-targets directory and use the checksum attached to each application release.
+Use an **Android 12 or later**, **arm64-v8a** phone with USB Host / OTG and a data cable. Huawei STG-AL00 is the reference device. Enable OTG in system settings if your phone requires it.
 
-The code19 APK has a public pre-release entry. Linux package availability and verified links are maintained centrally on the download page. Do not substitute a source ZIP or an old installer.
+Download the [Ego-Capture-code20-debug.apk](https://github.com/baai-ahadata/Ego-Capture/releases/download/v0.3.9-code20-apk/Ego-Capture-code20-debug.apk) and [SHA256SUMS](https://github.com/baai-ahadata/Ego-Capture/releases/download/v0.3.9-code20-apk/SHA256SUMS) from the [v0.3.9-code20-apk release page](https://github.com/baai-ahadata/Ego-Capture/releases/tag/v0.3.9-code20-apk).
 
-Source checkout and build instructions belong in the [Development Guide](docs/guides/DEVELOPMENT.md). The released code19 APK corresponds to `feat/single-page-code19`, not necessarily main.
+The APK is a debug-signed pre-release (`com.egouvc.phone`, version code 20, version name `0.3.9-english-default`). Reproducing this APK from the current `main` build remains unverified.
 
-## 4 Print the calibration target
-
-Both supplied targets use a 6×6 tag36h11 AprilGrid, IDs 0–35, spacing ratio 0.3.
-
-| Target | PDF page | Black tag edge | White gap |
-|---|---|---|---|
-| Full-size | 700×700 mm | 88 mm | 26.4 mm |
-| A4 | 210×297 mm | 25 mm | 7.5 mm |
-
-Download the [original target ZIP](docs/calibration-targets/april_6x6_4x4.zip) or the individual [PDF/YAML pairs](docs/calibration-targets/README.md). Print at **100% / actual size**, disable fit-to-page, mount flat and measure after printing. Do not use the 88 mm settings for the A4 target. The UI takes millimetres; YAML `tagSize` is metres and `tagSpacing` is gap divided by edge length.
-
-## 5 Install and make a first recording
-
-### Data Capture App
-
-Install the APK on the phone, grant the required permissions and connect the headband. Confirm continuous left/right images, enter task and device names, choose a save-FPS target and record 20–30 seconds. Stop and wait for the final export path before unplugging. Back up the complete session, including timestamps, IMU and metadata. Follow the [Data Capture App README](docs/capture/README.md).
-
-### Camera & IMU Calibration App
-
-Download and verify the complete ZIP, extract to a fresh directory, open a terminal in the directory containing `camera.run` and run:
+Put the APK and checksum file in the same folder and run on Linux:
 
 ```bash
-# Ubuntu computer; current directory contains camera.run
-bash camera.run
+sha256sum -c SHA256SUMS &&
+  sha256sum Ego-Capture-code20-debug.apk
 ```
 
-The image is included; installing/updating system packages still needs network access and sudo. Initially allow at least 30 GiB, plus recording/import space as indicated. Host ROS and Android build tools are not required. Exact download, checksum and extraction commands are in [Release Downloads](docs/releases/README.md).
+Continue when the check reports OK and the second command prints `04be1bd2231b9c3efd18e127e481c967d81d8370df42563163f70597d3804ddd`. Copy the APK to the phone, open it from Files, allow installation from that source if prompted, then launch Ego Capture. Back up existing sessions before changing signing identities or uninstalling an older copy.
 
-Reopen “头环标定工具” from the application menu or run:
+### Connect, preview and record
+
+<a href="docs/assets/capture-phone-ready-zh.png"><img src="docs/assets/capture-phone-ready-zh.png" width="280" alt="Phone controls for left and right previews, task, device ID, FPS, recording and save location"></a>
+
+1. Grant the camera permission and the microphone permission if recording audio. Connect the headband by USB and approve the app's USB access prompt. Close other apps using the device.
+2. Confirm that **Left preview / 左画面** and **Right preview / 右画面** both update continuously. Cover each lens in turn to verify wearer-left and wearer-right.
+3. Enter **Task name / 任务名称** (for example, `test_first`) and **Device ID / 设备编号** (the actual headband ID). Set **Target frame rate / 目标保存帧率** to `30 FPS` for the first test.
+4. Tap **Start capture / 开始采集**, record 20–30 seconds, then tap **Stop and save / 停止并保存**. Keep the app open and wait for **Saved location / 保存位置** to show the final session directory before disconnecting. A target FPS is a recording setting. Check the actual rate in the result.
+
+### Copy and verify the session
+
+The finalized session is under `/sdcard/Android/data/com.egouvc.phone/files/data/<task>/<device>_session_<time>/`. The app also keeps raw recordings in `files/episodes/`. To back up both, disconnect the headband after saving, connect the unlocked phone to the computer, enable **Developer options → USB debugging** and approve this computer. Run on Ubuntu:
+
+```bash
+sudo apt-get update && sudo apt-get install -y adb ffmpeg
+adb devices -l
+```
+
+Continue when the phone state is `device`. For multiple devices, use `adb -s ACTUAL_SERIAL` in the commands below.
+
+```bash
+(
+  set -eu
+  PHONE_ROOT=/sdcard/Android/data/com.egouvc.phone/files
+  BACKUP=$(mktemp -d "$HOME/EgoCapture-backup-XXXXXX")
+  printf 'Backup directory: %s\n' "$BACKUP"
+  for directory in data episodes; do
+    if ! adb pull "$PHONE_ROOT/$directory" "$BACKUP/"; then
+      printf 'Failed to copy %s. Partial backup kept at %s\n' "$directory" "$BACKUP" >&2
+      exit 1
+    fi
+  done
+)
+```
+
+Set `SESSION` to the actual copied session path. Run this in Bash:
+
+```bash
+(
+  set -euo pipefail
+  SESSION="/actual/path/to/copied/session"
+  for eye in left right; do
+    ffmpeg -v error -xerror -i "$SESSION/videos/$eye.mkv" -f null -
+    frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+      -show_entries stream=nb_read_frames -of csv=p=0 "$SESSION/videos/$eye.mkv")
+    timestamps=$(wc -l < "$SESSION/timestamps/${eye}_timestamps.txt")
+    printf '%s: %s frames, %s timestamps\n' "$eye" "$frames" "$timestamps"
+    test "$frames" -gt 0 && test "$frames" -eq "$timestamps" || exit 1
+  done
+  cmp "$SESSION/timestamps/left_timestamps.txt" "$SESSION/timestamps/right_timestamps.txt"
+)
+```
+
+- Both videos should decode. Compare each frame count to its timestamp line count, and check matching frame indices and increasing timestamps. The two eyes originate from the same stereo frame.
+- Inspect `meta.json` for export status, actual saved rate, skipped frames, sample counts and time sources. Check `imu/imu0.csv` and `imu/imu_raw_counts.csv`. The IMU timestamps are packet-level host times, and orientation zeros are placeholders. If audio is reported as valid, keep the WAV and `audio/audio_metadata.json`.
+- Back up the entire session, raw Episode and any diagnostics. If you see `.partial` or incomplete status, retain the raw Episode and check storage and error details.
+
+The exporter copies all files in the phone app’s `files/calibrations/` directory into each new session. After changing the headband or enclosure, use ADB to back up any existing calibration directory to the computer and verify the backup, then rename the old directory on the phone so it is outside `calibrations`. Prepare a local `calibrations` directory containing only parameters for the current device and assembly. Import it with the commands below, then make a short test recording and check which files the session contains.
+
+```bash
+adb shell mkdir -p /sdcard/Android/data/com.egouvc.phone/files/calibrations &&
+  adb push calibrations/. /sdcard/Android/data/com.egouvc.phone/files/calibrations/
+```
+
+## 4 Linux calibration
+
+### Download, verify, install and launch
+
+Prepare Ubuntu 22.04 or 24.04 desktop on x86_64, internet access, sudo and at least 30 GiB free plus space for recordings and imports. The package includes the application and Kalibr image. Earlier Ubuntu 22.04 runs provide reference evidence. The final package still needs clean-machine acceptance.
+
+Open the [Linux calibration Release](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/tag/camera-easy-v1.9-bilingual), expand **Assets**, and place [camera.zip](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/download/camera-easy-v1.9-bilingual/camera.zip) (about 1.8 GB) and [camera.zip.sha256](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/download/camera-easy-v1.9-bilingual/camera.zip.sha256) in the same fresh directory. Open a terminal there and continue only if each command succeeds:
+
+```bash
+sha256sum -c camera.zip.sha256 &&
+  sudo apt-get update &&
+  sudo apt-get install -y unzip &&
+  unzip camera.zip &&
+  bash camera.run --check &&
+  bash camera.run
+```
+
+Run the installer as your normal user. It may ask for sudo when setting up system dependencies and USB access. Keep the launcher terminal open. To start the tool again, open **Headband Calibration Tool / 头环标定工具** in the application menu or run:
 
 ```bash
 gio launch "$HOME/.local/share/applications/ego-camera-calibration.desktop"
 ```
 
-Keep the launcher terminal open. The local browser port can change between launches. See the [Camera & IMU Calibration App README](docs/calibration/README.md) for installation alternatives and detailed operation.
+Connect the headband directly to Linux with a data cable. Close other programs using it, reconnect after USB permission setup, and log out and back in if group membership changed. Confirm the local browser page shows PROCESS-WAIT and continuously updated left and right previews. Use the launcher-provided local address because the port can change.
 
-## 6 Calibration workflow
+<a href="docs/assets/calibration-quickstart.png"><img src="docs/assets/calibration-quickstart.png" width="700" alt="Linux calibration preview, module and operation selectors, device ID and target fields"></a>
 
-Camera → IMU → Camera–IMU is the suggested order. Camera and IMU can swap order; joint motion can be recorded before supplying parameter files.
+### Prepare the target
 
-| Module | Recording action | Calculation input | Main outputs |
-|---|---|---|---|
-| Camera | Keep headband fixed, move target | Camera data/BAG and target dimensions; no IMU parameters | Camera YAML, PDF and TXT |
-| IMU | Keep the device stationary | IMU data; CSV + capture JSON for reanalysis; no camera parameters | Allan curves, analysis and report; complete candidate YAML only when fitting conditions are met |
-| Camera–IMU | Keep target fixed, move complete headband | Joint data, camera YAML, IMU-noise YAML and target geometry | Joint extrinsics/time-offset YAML, PDF and TXT |
+Download the [AprilGrid ZIP](docs/calibration-targets/april_6x6_4x4.zip) or choose a PDF and its YAML from these pairs. Both are 6×6 tag36h11, IDs 0–35.
 
-Drag parameter YAML files into the joint calculation inputs, not PDF/TXT reports. IMU recording starts immediately without warm-up; two to three hours is a recommendation for long-term noise observation, with custom durations supported. Experimental weights remain experimental.
+| Target | Files | Nominal black tag edge / white gap |
+|---|---|---|
+| A4, 210 × 297 mm | [PDF](docs/calibration-targets/april_6x6_25mm_A4.pdf) · [YAML](docs/calibration-targets/april_6x6_25mm_A4.yaml) | 25 / 7.5 mm |
+| Full-size, 700 × 700 mm | [PDF](docs/calibration-targets/april_6x6_88mm_full.pdf) · [YAML](docs/calibration-targets/april_6x6_88mm.yaml) | 88 / 26.4 mm |
 
-Recording controls sit next to live preview. Existing files/folders can be dropped or selected locally; calculation displays live logs and final paths. Independent joint-result checking is optional and collapsed by default.
+Print at **100% / actual size**, turn off fit-to-page and mount flat on a rigid board. Measure the black edge and white gap after printing. Enter those measurements in millimetres in the app. In YAML, `tagSize` is in metres and `tagSpacing` is gap divided by tag edge. Camera and Camera–IMU use the target. Stationary IMU needs only the headband.
 
-## 7 Data, evidence and limits
+### Camera
 
-Phone sessions are under `Android/data/com.egouvc.phone/files/data/<task>/<device>_session_<time>/`, containing stereo MKV, timestamp files, IMU CSV, available audio and metadata. Linux results use the displayed output path; the new-machine default root is `~/EgoStereoIMU/calibration_data/`. Retain inputs, applicable parameters, target configuration, reports, versions and logs together. See [Data Formats](docs/guides/DATA_FORMAT.md).
+1. Select **Camera** under **Calibration type** and **Record and calculate automatically** under **Operation**. Fill in the device ID, six rows, six columns, measured tag edge and gap. Try 60 seconds for the first run.
+2. Keep the headband fixed. Start recording and move the target slowly through the centre, edges and corners, varying distance and tilt. Keep tags visible and sharp in both views. Check that the image-pair count increases.
+3. Wait for recording, BAG preparation and the solver. Use **Open result folder**. Retain `camera.bag`, `aprilgrid.yaml`, `camera-camchain.yaml`, `camera-report-cam.pdf` and `camera-results-cam.txt`. Check the report for coverage and reprojection errors. Use the matching camera YAML for Camera–IMU.
 
-The current existing-data workflows produced Camera YAML/PDF/TXT (78.90 s), an IMU Allan analysis/report, and Camera–IMU YAML/PDF/TXT (185.71 s). The short IMU test did not produce a complete noise YAML; joint calculation reused experimental weights. This demonstrates working software paths, not universal compatibility, sustained 30 FPS, complete IMU intrinsics, hardware synchronization or final accuracy acceptance. Phone IMU uses packet-level host timestamps and zero orientation placeholders; strict IMU analysis may not identify every noise term. See [Validation & Limitations](docs/guides/VALIDATION.md).
+### Stationary IMU
 
-## 8 Architecture and development
+1. Select **IMU** with the same device ID. Place the rigid headband on a stable surface with cable slack. Maintain power, disable sleep and leave the device, table and cable still.
+2. Start with the 60-second readout check and inspect sample counts, errors, duplicates and gaps. Plan 2–3 hours for longer-term noise analysis and select the duration before recording. Recording starts immediately.
+3. Wait for analysis. Keep `imu_samples.csv` with `imu_capture.json`, plus `imu-allan.csv`, `imu-analysis.json`, `imu-report.pdf` and `imu-results.txt`. Review the per-axis fits. Use a matching `imu-candidate.yaml` only if a complete candidate was generated and the report supports it. Experimental weights are for explicitly identified joint tests.
 
-Android capture source lives here; Linux calibration source lives in [Ego-Calib-Tools](https://github.com/EgoOneLabs/Ego-Calib-Tools). This repository distributes a traceable calibration program snapshot. Phone sessions and Linux calibration recordings have different file/time contracts and are not interchangeable synchronized BAGs.
+### Camera–IMU
 
-- [Architecture Review](docs/guides/ARCHITECTURE.md): actual modules, data flow, findings and improvement priorities.
-- [Development Guide](docs/guides/DEVELOPMENT.md): source/build versions and PR workflow.
-- [Documentation & Setup](docs/README.md): all guides, deployment files and targets.
+1. Select **Camera–IMU**, enter the same device ID and measured target geometry. Choose the motion recording workflow. For calculation, put `camera-camchain.yaml` in the **Camera** box and the matching IMU-noise YAML in the **IMU** box. Verify both filenames and that the parameters apply to this assembly.
+2. Fix the target and move the whole rigid headband. Start briefly at rest, then smoothly yaw, pitch and roll, and add forward/back and sideways translations. Keep the target in both views. Try approximately 90 seconds for a first recording.
+3. With both YAMLs, record and calculate. If recording before the YAMLs are ready, save the motion recording and later choose **Calculate from an existing recording**, select it, supply both YAMLs and start calculation.
+4. Open the reported result folder after the solver finishes. Keep the joint recording, both input YAMLs, `joint-camchain-imucam.yaml`, `joint-report-imucam.pdf`, `joint-results-imucam.txt` and logs. Review the report and the estimated transform and time offset before using the parameters.
 
-Pre-release baseline: 2026-11-15; Android code20 / `0.3.9-english-default`, Linux `20261115-PROCESS-WAIT`. Exact source and checksums are in [BUILD_MANIFEST.json](docs/downloads/BUILD_MANIFEST.json). Third-party components retain their licenses; no single top-level license currently covers the full project. This documentation change does not select or replace licenses.
+To reprocess, use **Calculate from an existing recording** and select one recording. Camera accepts a camera BAG plus its target YAML if available, IMU takes the paired CSV and capture JSON, and Camera–IMU takes a joint BAG or complete joint folder plus both parameter YAMLs. Retain the source inputs and the actual result path displayed by the tool. A phone export has a separate time and file format from a Linux calibration recording.
 
-English-default release work is tracked in the [final review](docs/guides/FINAL_REVIEW.md). Both software releases are public pre-releases. Capture PR #2 has been merged; the Linux source and later documentation updates have separate review status.
+## 5 Development and troubleshooting
 
-- [Project Directory Tree](docs/guides/PROJECT_TREE.md)
+### Build the Android app
 
-- [Capture Output Directory Tree](docs/guides/OUTPUT_TREE.md)
+Use JDK 17, Android SDK Platform 35, Build Tools 34.0.0, NDK 27.3.13750724 and Android platform tools. The repository provides Gradle Wrapper 8.7 and the native UVC sources. The build uses AGP 8.6.1 and Kotlin 1.9.24. The first dependency resolution needs network access.
 
-[2026-11-15 release audit / 发布检查记录](docs/guides/RELEASE_AUDIT.md)
+```bash
+git clone https://github.com/baai-ahadata/Ego-Capture.git
+cd Ego-Capture
+git switch main
+git rev-parse HEAD
+export JAVA_HOME="/path/to/jdk-17"
+export ANDROID_HOME="/path/to/Android/Sdk"
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+Replace both toolchain paths with your local paths. A successful debug build produces `app/build/outputs/apk/debug/app-debug.apk`. Record the checkout SHA, build results and signing identity when comparing with a distributed APK. The Linux calibration source is in [Ego-Calib-Tools](https://github.com/EgoOneLabs/Ego-Calib-Tools).
+
+### Common problems
+
+| Symptom | Check or action |
+|---|---|
+| APK missing or checksum differs | Stop installation. Check the organization Release and use only a complete APK with a matching checksum. |
+| No or one-sided preview | Check OTG, the data cable and permissions. Close competing apps, reconnect and check both previews. Power off before reseating a ribbon. |
+| Saving is slow or incomplete | Keep the app open, check free space and retain raw Episodes and error reports. |
+| ADB reports `unauthorized` or `offline` | Unlock the phone, approve the computer, and reconnect with a data cable. |
+| Linux installer or USB fails | Check checksum, free space and the launcher error. Check network/apt mirrors if dependency setup failed. Reconnect USB after permission setup. |
+| No valid IMU YAML or joint calculation will not start | Review fits and continuous sample duration. For joint calculation verify the recording, both corresponding YAMLs and the measured target. |
+| Gradle fails before compilation | Check JDK, SDK/NDK paths, first-time dependency downloads and whether the environment can open local sockets. |
+
+### Verified scope and remaining acceptance
+
+The source audit verified 46 direct JVM tests, an arm64 NDK build and synthetic stereo/IMU format output. The reference phone record shows 35.43 seconds, 1,048 stereo pairs and 29.58 FPS. Linux has reference existing-recording results for Camera, IMU and Camera–IMU. The short IMU run produced analysis and reports, and the joint run used experimental weights. Full Gradle build/lint from current `main`, fresh installation of the final Linux package, equivalent Ubuntu 24.04 hardware coverage, sustained capture, hardware synchronization, physical fit and calibration accuracy still need acceptance.
+
+Further reference: [Data formats](docs/guides/DATA_FORMAT.md) · [Validation record](docs/guides/VALIDATION.md) · [Build manifest](docs/downloads/BUILD_MANIFEST.json) · [Architecture](docs/guides/ARCHITECTURE.md).
+
+Third-party components retain their respective licenses. The repository currently has no single top-level license covering the full project.
