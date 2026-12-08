@@ -1,65 +1,60 @@
 # Ego Capture
 
-Manual for the 2UQ2 stereo USB headband. Use an Android phone to capture and export sessions, or connect the headband directly to Ubuntu for calibration. You can make a first phone recording before calibrating.
+Use the **2UQ2 stereo USB headband** to record video and IMU data on Android or calibrate on Ubuntu.
 
 [简体中文](README.zh-CN.md) · [Hardware and printing](#2-hardware-preparation) · [Android capture](#3-android-capture) · [Linux calibration](#4-linux-calibration) · [Development and troubleshooting](#5-development-and-troubleshooting)
 
 ## 1 Start here
 
-1. Prepare the stereo kit, print one matching pair of shells and assemble the headband.
-2. Install the Android APK, make a 20–30 second recording, copy it to a computer and check the output.
-3. For device-specific calibration, print and measure the AprilGrid, install the Linux tool, run the required modules, and review and retain their results.
+1. **Print and assemble one headband design.** [1116 rectangular ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip) · [Rectangular assembly](#1116-rectangular-assembly) | [25° curved ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip) · [Curved assembly](#25-curved-assembly)
+2. **Test a phone recording.** Download the [Android APK](https://github.com/baai-ahadata/Ego-Capture/releases/download/v0.3.9-code20-apk/Ego-Capture-code20-debug.apk), connect the headband and [record for 20–30 seconds](#connect-preview-and-record).
+3. **Calibrate when needed.** Use the [Ubuntu calibration workflow](#4-linux-calibration). You can do your first phone recording before calibration.
 
 ## 2 Hardware preparation
-
-| Item | Requirement |
-|---|---|
-| Headband | Matching 2UQ2 stereo cameras, mainboard IMU, ribbon cables and rigid frame |
-| Cable | Data-capable USB; phone must support USB Host / OTG, not merely a Type-C connector |
-| Phone | Android 12+; Huawei STG-AL00 is the tested reference. Current APK does not run on iPhone or HarmonyOS NEXT |
-| Calibration computer | Ubuntu 22.04 / 24.04 desktop, x86_64, network and sudo access; 22.04 has new-machine evidence, 24.04 lacks equivalent hardware coverage |
-| Target | Flat AprilGrid for Camera and Camera–IMU; not needed for stationary IMU |
-
-Disconnect power before adjusting cables. Secure the mainboard and both cameras so they cannot move relative to each other during joint recording. Re-taping the board may change camera–IMU extrinsics.
 
 ### Bill of materials and sourcing
 
 | Item | Qty | What to check |
 |---|---:|---|
-| YLX-2UQ2 camera modules | 2 | Confirm that the left and right cameras match the board |
-| 2UQ2 mainboard with IMU | 1 | Confirm stereo USB UVC video and IMU data over a UVC extension unit |
-| Compatible camera ribbon cables | 2 | Confirm cable length, connector and contact orientation |
-| Printed inner and outer shells | 1 each | Use matching parts from either the 1116 rectangular or the 25° curved design |
-| Camera, board and shell fasteners | 1 set | Match the hardware and printed mounting points |
-| Head strap and USB data cable | 1 each | Match the strap to the shell and use a data-capable cable with a USB Host / OTG phone |
+| 3D-printed inner and outer shells | 1 each | [Download STEP / STL](#3d-printable-enclosures). Use matching parts from one design. |
+| YLX-2UQ2 stereo kit | 1 | Left and right cameras, one mainboard with IMU and two compatible ribbon cables. Confirm 3840 × 1080 MJPEG stereo output and IMU over UVC XU. |
+| Fasteners and head strap | 1 set each | Match the screws, mounting posts and strap attachment points to the hardware. |
+| USB data cable | 1 | Use a data-capable cable to connect the headband to the phone or computer. |
 
-Ask the supplier to confirm the board, camera pair, cables and applicable firmware, including 3840 × 1080 MJPEG stereo output and IMU over UVC XU. [YLX website](https://ylxzn.com/) · [YLX-2UQ2 inquiry page](https://chanpin.gongchang.com/show/906649336/) · [Email YLX](mailto:yinglongxin@ylxzn.com)
+Ask the supplier to confirm that the board, camera pair, ribbons and firmware are compatible. [YLX website](https://ylxzn.com/) · [YLX-2UQ2 inquiry page](https://chanpin.gongchang.com/show/906649336/) · [Email YLX](mailto:yinglongxin@ylxzn.com)
 
 ### 3D-printable enclosures
 
-**Trial-fit revision. Physical fit still needs verification.** These files are the December 8, 2026 revision. Print matching inner and outer parts and test their fit with your own boards.
+**Trial-fit revisions. Physical fit still needs verification.** Each ZIP contains matching inner and outer shells in both STEP and STL.
 
-[Download all STEP and STL files](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 checksum](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [GitHub release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
-
-| Design | Folder inside the ZIP | Contents |
+| Design | Download | Assembly |
 |---|---|---|
-| **[1116 rectangular download](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip)** | `1116方形_恢复原圆孔` | Inner shell (rear cover) and outer shell with the restored round openings, both in STEP and STL |
-| **[25° curved download](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip)** | `25度环形_摄像头内嵌支座` | Inner shell and outer shell with recessed camera mounts, both in STEP and STL |
+| **1116 rectangular** | [STEP / STL ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip) | [6 illustrated steps](#1116-rectangular-assembly) |
+| **25° curved** | [STEP / STL ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip) | [4 illustrated steps](#25-curved-assembly) |
 
-1. Choose matching inner and outer parts. Import STL files directly into the slicer, or edit the STEP files in CAD.
-2. Use millimetres. Inspect the lens openings, board mounts, USB-C cutout and mating surfaces in the slicer. Test the fastener fit and connector clearance before final assembly.
-3. Disconnect power before attaching ribbon cables. Confirm the contacts and latches and leave room for the cables to bend when the cover closes.
-4. Connect the assembled unit to an Android phone. Cover each lens in turn and check that the corresponding wearer-left or wearer-right preview responds and both previews resume updating. Recalibrate stereo and camera–IMU after changing camera geometry.
+[Both designs in one ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 checksums](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [Hardware release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
 
-Keep the hardware ZIPs and the release checksum file in the same directory. With a single split ZIP, the command skips absent files. Check that the selected ZIP reports OK.
+1. Choose matching inner and outer shells. Import STL files in millimetres for slicing. Use STEP for design changes.
+2. With power disconnected, check lens openings, USB-C plug clearance and ribbon routing before fastening the shell.
+3. Connect the phone. Cover each lens in turn and check that the corresponding preview responds and both keep updating. Recalibrate stereo and camera–IMU after changing camera geometry.
+
+<details>
+<summary>Checksum and hardware specifications</summary>
+
+Keep the downloaded hardware ZIPs and checksum file in the same folder. Check that the selected ZIP reports OK.
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-The reference USB ID is `1bcf:0b15`. Confirm that board firmware, both camera modules, ribbon orientation and pinout match the kit. Confirm scale in the slicer, then test-fit the parts and check both lens openings, USB access and shell alignment before securing the cameras and mainboard.
+The reference USB ID is `1bcf:0b15`. Video is 3840 × 1080 MJPEG, split into two 1920 × 1080 views. IMU data comes from the headband over a UVC extension unit (XU). Secure the mainboard and both cameras during joint calibration recording. Moving the board may change camera–IMU extrinsics. The stereo USB workflow and the four-camera Orange Pi / ROS workflow are maintained separately.
+
+</details>
 
 ### 1116 rectangular assembly
+
+<details>
+<summary>Show the 6 rectangular assembly steps</summary>
 
 **Optional mount.** A sports camera head strap with a tilt-adjustable mount can help position the rectangular enclosure. Check the mount dimensions and attachment method against the enclosure before buying. With both live views open in Ego Capture, tilt the **whole enclosure** until both cameras cover the forward view and the area below that you need to record. Lock the mount, look down and turn your head to check for movement, and route the USB cable clear of the lenses and your line of sight.
 
@@ -67,63 +62,70 @@ The reference USB ID is `1bcf:0b15`. Confirm that board firmware, both camera mo
 
 Set out the matching front shell and rear cover, stereo hardware, two compatible ribbons, fasteners, strap and USB data cable. Check the round lens openings and mounts and keep power disconnected during assembly.
 
-<a href="docs/assets/assembly/square-1.jpg"><img src="docs/assets/assembly/square-1.jpg" width="360" alt="Lay out the parts"></a>
+[![Lay out the parts](docs/assets/assembly/square-1.jpg)](docs/assets/assembly/square-1.jpg)
 
 #### 2. Mount the mainboard to the rear cover
 
 Align and fasten the board to the rear cover. Check the USB-C opening alignment. Insert and latch both ribbons in the matching contact orientation while leaving the cameras free to position.
 
-<a href="docs/assets/assembly/square-2.jpg"><img src="docs/assets/assembly/square-2.jpg" width="360" alt="Mount the mainboard to the rear cover"></a>
+[![Mount the mainboard to the rear cover](docs/assets/assembly/square-2.jpg)](docs/assets/assembly/square-2.jpg)
 
 #### 3. Fit both cameras in the front shell
 
 Align each camera with its lens opening and fasten it inside the front shell. Confirm the lenses face outward and leave enough ribbon slack to open the cover without pulling on the connectors.
 
-<a href="docs/assets/assembly/square-3.jpg"><img src="docs/assets/assembly/square-3.jpg" width="360" alt="Fit both cameras in the front shell"></a>
+[![Fit both cameras in the front shell](docs/assets/assembly/square-3.jpg)](docs/assets/assembly/square-3.jpg)
 
 #### 4. Check cable routing from the side
 
 Before closing, make sure the ribbons bend naturally and the cover clears the components. Keep the cables away from shell edges and screw posts.
 
-<a href="docs/assets/assembly/square-4.jpg"><img src="docs/assets/assembly/square-4.jpg" width="360" alt="Check cable routing from the side"></a>
+[![Check cable routing from the side](docs/assets/assembly/square-4.jpg)](docs/assets/assembly/square-4.jpg)
 
 #### 5. Test the cover and connector clearance
 
 Lower the cover gently and check that it seats without force. Check USB-C plug clearance. If the cover lifts or binds, reopen it and reroute the cables.
 
-<a href="docs/assets/assembly/square-5.jpg"><img src="docs/assets/assembly/square-5.jpg" width="360" alt="Test the cover and connector clearance"></a>
+[![Test the cover and connector clearance](docs/assets/assembly/square-5.jpg)](docs/assets/assembly/square-5.jpg)
 
 #### 6. Secure the cover and test capture
 
 Fasten the cover and strap, then connect the phone with the USB data cable. Open Ego Capture, cover each lens in turn and check that the corresponding wearer-left or wearer-right live view responds.
 
-<a href="docs/assets/assembly/square-6.jpg"><img src="docs/assets/assembly/square-6.jpg" width="360" alt="Secure the cover and test capture"></a>
+[![Secure the cover and test capture](docs/assets/assembly/square-6.jpg)](docs/assets/assembly/square-6.jpg)
+
+</details>
 
 ### 25° curved assembly
+
+<details>
+<summary>Show the 4 curved assembly steps</summary>
 
 #### 1. Lay out the curved shells and stereo kit
 
 Use matching inner and outer shells from the 25° curved design. Set out the cameras, board, fasteners, strap and USB data cable and keep power disconnected during assembly.
 
-<a href="docs/assets/assembly/ring-1.jpg"><img src="docs/assets/assembly/ring-1.jpg" width="360" alt="Lay out the curved shells and stereo kit"></a>
+[![Lay out the curved shells and stereo kit](docs/assets/assembly/ring-1.jpg)](docs/assets/assembly/ring-1.jpg)
 
 #### 2. Locate the mainboard and route the ribbons
 
 Secure the mainboard at its mounting position in the middle of the shell. Guide one ribbon to each camera mount. Check connector latches and USB-C clearance, leaving slack for smooth cable bends.
 
-<a href="docs/assets/assembly/ring-2.jpg"><img src="docs/assets/assembly/ring-2.jpg" width="360" alt="Locate the mainboard and route the ribbons"></a>
+[![Locate the mainboard and route the ribbons](docs/assets/assembly/ring-2.jpg)](docs/assets/assembly/ring-2.jpg)
 
 #### 3. Fit both cameras in their recessed mounts
 
 Secure each camera in its own mount with the lens facing the corresponding opening. Check that the shell does not obstruct the lenses and the ribbons clear the screw posts.
 
-<a href="docs/assets/assembly/ring-3.jpg"><img src="docs/assets/assembly/ring-3.jpg" width="360" alt="Fit both cameras in their recessed mounts"></a>
+[![Fit both cameras in their recessed mounts](docs/assets/assembly/ring-3.jpg)](docs/assets/assembly/ring-3.jpg)
 
 #### 4. Close the shell and check both previews
 
 Check for pinched cables, then secure the shell and strap. Connect the phone and cover each lens in turn to verify the two previews. Check the downward view and cable routing while wearing the headband.
 
-<a href="docs/assets/assembly/ring-4.jpg"><img src="docs/assets/assembly/ring-4.jpg" width="360" alt="Close the shell and check both previews"></a>
+[![Close the shell and check both previews](docs/assets/assembly/ring-4.jpg)](docs/assets/assembly/ring-4.jpg)
+
+</details>
 
 ## 3 Android capture
 
@@ -146,7 +148,12 @@ Continue when the check reports OK and the second command prints `04be1bd2231b9c
 
 ### Connect, preview and record
 
-<a href="docs/assets/capture-phone-ready-zh.png"><img src="docs/assets/capture-phone-ready-zh.png" width="280" alt="Phone controls for left and right previews, task, device ID, FPS, recording and save location"></a>
+<details>
+<summary>Show the Android capture screen</summary>
+
+[![Phone controls for left and right previews, task, device ID, FPS, recording and save location](docs/assets/capture-phone-ready-zh.png)](docs/assets/capture-phone-ready-zh.png)
+
+</details>
 
 1. Grant the camera permission and the microphone permission if recording audio. Connect the headband by USB and approve the app's USB access prompt. Close other apps using the device.
 2. Confirm that **Left preview / 左画面** and **Right preview / 右画面** both update continuously. Cover each lens in turn to verify wearer-left and wearer-right.
@@ -233,7 +240,12 @@ gio launch "$HOME/.local/share/applications/ego-camera-calibration.desktop"
 
 Connect the headband directly to Linux with a data cable. Close other programs using it, reconnect after USB permission setup, and log out and back in if group membership changed. Confirm the local browser page shows PROCESS-WAIT and continuously updated left and right previews. Use the launcher-provided local address because the port can change.
 
-<a href="docs/assets/calibration-quickstart.png"><img src="docs/assets/calibration-quickstart.png" width="700" alt="Linux calibration preview, module and operation selectors, device ID and target fields"></a>
+<details>
+<summary>Show the Linux calibration screen</summary>
+
+[![Linux calibration preview, module and operation selectors, device ID and target fields](docs/assets/calibration-quickstart.png)](docs/assets/calibration-quickstart.png)
+
+</details>
 
 ### Prepare the target
 
