@@ -47,7 +47,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 ### Download on the phone step by step
 
-1. **On the Android phone**, open the [code20 APK release](https://github.com/EgoOneLabs/Ego-Capture/releases/tag/v0.3.9-code20). Scroll to **Assets** and expand it if necessary.
+1. On the Android phone, follow the [APK download and verification instructions](../../README.md#download-verify-and-install-code20) in the main guide.
 2. Tap **Ego-Capture-code20-debug.apk**. Choose this APK to install the app. The Source code archives are developer downloads.
 3. Wait for the download to finish. Open the browser download notification or the phone's file manager and Downloads folder, then tap the APK. Menu names vary between phones.
 4. If installation from this source is blocked, follow the phone's prompt to allow the browser or file manager you used, then return to installation. Debug-build notices vary by phone; check the release page, filename and version.
@@ -56,7 +56,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 **Checkpoint**: the app opens and both camera views update continuously. If either condition fails, use section 8 before recording.
 
-[Current download status and checksums](../releases/README.md)
+[Current download status and checksums](../../README.md#download-verify-and-install-code20)
 
 <details><summary>Optional: install using ADB on Linux</summary>
 
@@ -155,29 +155,7 @@ If the directory is missing, check the task spelling, the displayed final path a
 
 ### Copy the complete recording
 
-After finding the task, copy both complete roots:
-
-```bash
-# Linux computer; the phone is connected and debugging is authorized.
-(
-  set -euo pipefail
-  mkdir -p "$HOME/EgoCapture-backup"
-  adb pull /sdcard/Android/data/com.egouvc.phone/files/data \
-    "$HOME/EgoCapture-backup/"
-  adb pull /sdcard/Android/data/com.egouvc.phone/files/episodes \
-    "$HOME/EgoCapture-backup/"
-  xdg-open "$HOME/EgoCapture-backup"
-)
-```
-
-To copy only one task, replace `task001` below with the actual task name:
-
-```bash
-adb pull /sdcard/Android/data/com.egouvc.phone/files/data/task001 \
-  "$HOME/EgoCapture-backup/"
-```
-
-Retain timestamps, IMU, audio metadata and `meta.json` with the videos. Check the computer copy before considering deletion on the phone.
+Follow the main guide to [copy and verify the session](../../README.md#copy-and-verify-the-session) and back up both the finalized session and raw Episode.
 
 ## 6. Inspect the export
 
@@ -200,14 +178,7 @@ A successful decoding check does not establish frame rate, synchronization or ca
 
 ## 7. Include calibration files when needed
 
-This is optional for ordinary capture. Prepare the applicable parameters for this exact device and assembly in a local `calibrations` folder, then copy them before recording:
-
-```bash
-adb shell mkdir -p /sdcard/Android/data/com.egouvc.phone/files/calibrations
-adb push calibrations/. /sdcard/Android/data/com.egouvc.phone/files/calibrations/
-```
-
-The exporter copies an existing directory; it does not generate, match or accept parameters automatically. Make a short recording and confirm the files appear in the final session. Reattaching the mainboard may change camera–IMU extrinsics without necessarily invalidating camera intrinsics or stationary-noise observations.
+See the main guide’s [session backup and calibration import instructions](../../README.md#copy-and-verify-the-session).
 
 ## 8. Troubleshooting
 
