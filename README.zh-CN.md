@@ -1,67 +1,60 @@
 # Ego Capture
 
-本手册适用于 2UQ2 双目 USB 头环。用 Android 手机采集并导出会话，或将头环直接接到 Ubuntu 做标定。首次手机试录可以在标定前完成。
+用 **2UQ2 双目 USB 头环**在 Android 上采集视频和 IMU 数据，或在 Ubuntu 上做标定。
 
 [English](README.md) · [硬件与打印](#2-准备硬件hardware-preparation) · [Android 采集](#3-android-采集) · [Linux 标定](#4-linux-标定) · [开发与排查](#5-开发与排查)
 
 ## 1 使用顺序
 
-1. 准备双目套件，选同一版内外壳打印并装配头环。
-2. 安装 Android APK，试录 20～30 秒，拷到电脑核对输出。
-3. 如需本机标定参数，打印并实测 AprilGrid，安装 Linux 工具，完成所需模块，检查并备份结果。
+1. **打印并装配头环**。任选一版：[1116 方形下载](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip) · [方形装配](#1116-方形头环装配实拍) ｜ [25° 环形下载](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip) · [环形装配](#25-环形头环装配实拍)
+2. **手机试录**。下载 [Android APK](https://github.com/baai-ahadata/Ego-Capture/releases/download/v0.3.9-code20-apk/Ego-Capture-code20-debug.apk)，连接头环并[试录 20～30 秒](#连接预览与试录)。
+3. **按需标定**。在 [Ubuntu 上标定](#4-linux-标定)。首次试录可先跳过这一步。
 
 ## 2 准备硬件（Hardware Preparation）
-
-| 物品 | 要求 | 用在哪一步 |
-|---|---|---|
-| 配套 2UQ2 头环 | 两个相机、主板 IMU、配套排线与框架；先断电装配 | 手机采集和三项标定 |
-| USB 数据线 | 支持数据；手机还需支持 USB Host / OTG，Type-C 外形本身不保证兼容 | 头环接手机或电脑，一次只接一端 |
-| Android 手机 | Android 12+、arm64 64 位、USB Host / OTG；实测参考为华为 STG-AL00 | 手机采集；iPhone、HarmonyOS NEXT 不运行当前 APK |
-| Linux 电脑 | Ubuntu 22.04 / 24.04 桌面版、x86_64，联网并可使用 sudo | 标定；22.04 有新机实测，24.04 尚未完成同等实机覆盖 |
-| AprilGrid 标定板 | 图案正确、平整、清晰；打印后测量尺寸 | Camera 和 Camera–IMU；静止 IMU 不用板 |
-
-头环视频输入为 3840×1080 MJPEG，左右各 1920×1080；IMU 来自头环 UVC 扩展单元（XU），不是手机内置 IMU。主板移动后，相机–IMU 外参可能改变；单次联合录制中必须保持刚性连接。
-
-本项目的双目 USB 工作流与 Orange Pi 四相机 / ROS 采集工作流分别维护。
 
 ### 材料清单与采购
 
 | 材料 | 数量 | 准备说明 |
 |---|---:|---|
-| YLX-2UQ2 左右相机模组 | 2 | 采购时确认左、右相机与主板配套 |
-| 带 IMU 的 2UQ2 主板 | 1 | 确认固件支持 USB UVC 双目视频和 UVC XU 的 IMU 数据 |
-| 配套相机排线 | 2 | 确认长度、触点方向和连接器规格 |
-| 3D 打印内外壳 | 各 1 | 选 1116 方形或 25° 环形，两件使用同一版 |
-| 相机和主板固定件、合壳固定件 | 1 套 | 按实物螺丝孔和支柱配齐，尺寸以打印件和实际主板为准 |
-| 头带与 USB 数据线 | 各 1 | 头带需与外壳固定点匹配；手机端支持 USB Host / OTG，线材需支持数据传输 |
+| 3D 打印内壳和外壳 | 各 1 件 | [下载 STEP / STL](#两种外壳的-3d-打印文件)。两件选同一版。 |
+| YLX-2UQ2 双目套件 | 1 套 | 左右相机各 1 颗、带 IMU 的主板 1 块、配套排线 2 条。确认支持 3840 × 1080 MJPEG 双目输出和 UVC XU IMU。 |
+| 固定件和头带 | 各 1 套 | 螺丝、支柱和头带固定点以实物为准。 |
+| USB 数据线 | 1 条 | 头环接手机或电脑，线材须支持数据传输。 |
 
-询价时请厂商确认主板、两颗相机、两条排线是否包含在报价里，并确认 3840 × 1080 MJPEG 双目输出、UVC XU IMU 和适用固件。[迎龙鑫官网](https://ylxzn.com/) · [YLX-2UQ2 产品询价页](https://chanpin.gongchang.com/show/906649336/) · [邮件询价](mailto:yinglongxin@ylxzn.com)
+采购时请厂商确认主板、两颗相机、两条排线和固件是否配套。[迎龙鑫官网](https://ylxzn.com/) · [YLX-2UQ2 产品询价页](https://chanpin.gongchang.com/show/906649336/) · [邮件询价](mailto:yinglongxin@ylxzn.com)
 
 ### 两种外壳的 3D 打印文件
 
-**试装版，实物配合待验收。** 这是 2026 年 12 月 8 日版打印文件。请选择同一版本的内外壳，首次装配用实际板卡和打印件试合。
+两版均为 **试装版，实物配合待验收**。每个分包都含对应版的内壳和外壳，各有 STEP 和 STL。
 
-[下载完整 STEP / STL 压缩包](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 校验文件](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [GitHub Release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
-
-| 版本 | ZIP 中的文件夹 | 文件内容 |
+| 版本 | 下载 | 装配 |
 |---|---|---|
-| **[1116 方形下载](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip)** | `1116方形_恢复原圆孔` | 内壳（后盖）和恢复原圆孔的外壳，各有 STEP 和 STL |
-| **[25° 环形下载](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip)** | `25度环形_摄像头内嵌支座` | 内壳和带摄像头内嵌支座的外壳，各有 STEP 和 STL |
+| **1116 方形** | [STEP / STL ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip) | [6 步装配图](#1116-方形头环装配实拍) |
+| **25° 环形** | [STEP / STL ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip) | [4 步装配图](#25-环形头环装配实拍) |
 
-1. 解压后选同一版本的内、外壳。切片直接导入 STL，修改设计时使用 STEP。
-2. 切片单位用毫米，预览镜头孔、主板固定柱、USB-C 开口和合壳边缘。先试装确认螺丝、排线和接口位置，再固定部件。
-3. 装配前断开电源。插拔排线时核对触点方向和连接器锁扣；合壳时留出排线弯曲空间。
-4. 装好后连接手机，分别遮挡佩戴者左、右镜头，核对对应预览，两路画面都应持续更新。相机位置或角度改过后，重新做双目标定和相机–IMU 联合标定。
+[两版整包](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 校验文件](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [硬件发布页](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
 
-将硬件压缩包和该版本的校验文件放在同一目录，执行以下命令。若只下载一个分包，命令会跳过未下载的文件，确认所选分包显示校验通过。
+1. 选同一版内外壳。切片导入 STL，单位用毫米。改设计用 STEP。
+2. 断电试装，检查镜头孔、USB-C 插拔空间和排线走向，再装螺丝合壳。
+3. 接手机，依次遮挡左右镜头，确认对应画面持续更新。相机位置或角度改变后，重新做双目和相机–IMU 标定。
+
+<details>
+<summary>文件校验与硬件规格</summary>
+
+将已下载的硬件 ZIP 和校验文件放在同一目录。确认所选 ZIP 显示校验通过。
 
 ```bash
 sha256sum --ignore-missing -c SHA256SUMS
 ```
 
-参考 USB ID 为 `1bcf:0b15`。确认主板固件、两颗相机、排线方向和针脚与同一套件匹配。切片预览确认比例后先试装，确认两目开孔、USB 口和合壳位置，再固定相机和主板。
+参考 USB ID 为 `1bcf:0b15`。视频为 3840 × 1080 MJPEG，左右各 1920 × 1080。IMU 来自头环的 UVC 扩展单元（XU）。联合标定录制时，主板和两颗相机应刚性固定。主板移动后可能需要重做相机–IMU 外参。本项目的双目 USB 工作流与 Orange Pi 四相机 / ROS 工作流分别维护。
+
+</details>
 
 ### 1116 方形头环装配实拍
+
+<details>
+<summary>展开方形版 6 步装配图</summary>
 
 **选配建议。** 方形版可搭配带俯仰调节座的运动相机头戴或头带。选购前核对调节座与外壳固定点的尺寸和固定方式。试戴后打开 Ego Capture 的双目预览，轻调**整个方形外壳**的朝向，直到两路画面都能看清正前方和需要采集的下方区域。锁紧后低头、转头检查是否松动，并让 USB 线避开镜头和佩戴者视线。
 
@@ -69,63 +62,70 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 将本版前壳和后盖、双目模组、两条配套排线、固定件、头带和 USB 数据线摆齐。核对镜头圆孔和固定柱，装配期间保持断电。
 
-<a href="docs/assets/assembly/square-1.jpg"><img src="docs/assets/assembly/square-1.jpg" width="360" alt="备齐材料"></a>
+[![备齐材料](docs/assets/assembly/square-1.jpg)](docs/assets/assembly/square-1.jpg)
 
 #### 2. 把主板固定到后盖
 
 将主板对齐后盖内侧的固定点并锁紧，预先比对 USB-C 接口与壳体开口。两条排线先按配套触点方向插好、扣紧，先保留两颗相机的活动空间。
 
-<a href="docs/assets/assembly/square-2.jpg"><img src="docs/assets/assembly/square-2.jpg" width="360" alt="把主板固定到后盖"></a>
+[![把主板固定到后盖](docs/assets/assembly/square-2.jpg)](docs/assets/assembly/square-2.jpg)
 
 #### 3. 把左右相机装入前壳
 
 从前壳内侧将左右相机对准各自圆孔，按安装孔固定。确认镜头朝外，板件不会晃动；给后盖预留一段打开时不会拉紧的排线。
 
-<a href="docs/assets/assembly/square-3.jpg"><img src="docs/assets/assembly/square-3.jpg" width="360" alt="把左右相机装入前壳"></a>
+[![把左右相机装入前壳](docs/assets/assembly/square-3.jpg)](docs/assets/assembly/square-3.jpg)
 
 #### 4. 从侧面检查走线
 
 合壳前从侧面看排线是否自然弯曲，并检查后盖与壳内零件之间有无干涉。把线从壳边和螺丝柱旁让开，避免夹线。
 
-<a href="docs/assets/assembly/square-4.jpg"><img src="docs/assets/assembly/square-4.jpg" width="360" alt="从侧面检查走线"></a>
+[![从侧面检查走线](docs/assets/assembly/square-4.jpg)](docs/assets/assembly/square-4.jpg)
 
 #### 5. 试合后盖并核对接口
 
 慢慢将后盖放到外壳上，确认能自然贴合；用 USB-C 插头试对开口，确认有插拔空间。若后盖顶起，打开重新整理走线。
 
-<a href="docs/assets/assembly/square-5.jpg"><img src="docs/assets/assembly/square-5.jpg" width="360" alt="试合后盖并核对接口"></a>
+[![试合后盖并核对接口](docs/assets/assembly/square-5.jpg)](docs/assets/assembly/square-5.jpg)
 
 #### 6. 固定后盖并试拍
 
 固定合壳件、装好头带，再用 USB 数据线连接手机。打开 Ego Capture，分别遮挡佩戴者左、右镜头，确认对应预览发生变化，两路都能持续更新。
 
-<a href="docs/assets/assembly/square-6.jpg"><img src="docs/assets/assembly/square-6.jpg" width="360" alt="固定后盖并试拍"></a>
+[![固定后盖并试拍](docs/assets/assembly/square-6.jpg)](docs/assets/assembly/square-6.jpg)
+
+</details>
 
 ### 25° 环形头环装配实拍
+
+<details>
+<summary>展开环形版 4 步装配图</summary>
 
 #### 1. 准备环形内外壳和双目套件
 
 确认内外壳都来自 25° 环形版。摆好双目模组、主板、固定件、头带和 USB 数据线，装配期间保持断电。
 
-<a href="docs/assets/assembly/ring-1.jpg"><img src="docs/assets/assembly/ring-1.jpg" width="360" alt="准备环形内外壳和双目套件"></a>
+[![准备环形内外壳和双目套件](docs/assets/assembly/ring-1.jpg)](docs/assets/assembly/ring-1.jpg)
 
 #### 2. 定位主板并布置排线
 
 把主板固定在环形壳体中部对应位置，将两条排线分别引向两侧摄像头支座。核对触点、锁扣与 USB-C 接口空间，排线保留自然弯曲余量。
 
-<a href="docs/assets/assembly/ring-2.jpg"><img src="docs/assets/assembly/ring-2.jpg" width="360" alt="定位主板并布置排线"></a>
+[![定位主板并布置排线](docs/assets/assembly/ring-2.jpg)](docs/assets/assembly/ring-2.jpg)
 
 #### 3. 把两颗相机固定在内嵌支座
 
 将两颗相机分别装入两侧支座，确认镜头朝向对应开口、固定后不会移动。合盖前确认排线绕过螺丝柱，镜头视野没有被壳边挡住。
 
-<a href="docs/assets/assembly/ring-3.jpg"><img src="docs/assets/assembly/ring-3.jpg" width="360" alt="把两颗相机固定在内嵌支座"></a>
+[![把两颗相机固定在内嵌支座](docs/assets/assembly/ring-3.jpg)](docs/assets/assembly/ring-3.jpg)
 
 #### 4. 合壳并检查双目画面
 
 确认合盖不夹排线，再固定外壳和头带。连接手机，依次遮挡左右镜头，核对预览通道；试戴时一并检查向下视野和走线。
 
-<a href="docs/assets/assembly/ring-4.jpg"><img src="docs/assets/assembly/ring-4.jpg" width="360" alt="合壳并检查双目画面"></a>
+[![合壳并检查双目画面](docs/assets/assembly/ring-4.jpg)](docs/assets/assembly/ring-4.jpg)
+
+</details>
 
 ## 3 Android 采集
 
@@ -148,7 +148,12 @@ sha256sum -c SHA256SUMS &&
 
 ### 连接、预览与试录
 
-<a href="docs/assets/capture-phone-ready-zh.png"><img src="docs/assets/capture-phone-ready-zh.png" width="280" alt="手机界面上的左右预览、任务名、设备号、帧率、录制操作和保存位置"></a>
+<details>
+<summary>查看 Android 采集界面</summary>
+
+[![手机界面上的左右预览、任务名、设备号、帧率、录制操作和保存位置](docs/assets/capture-phone-ready-zh.png)](docs/assets/capture-phone-ready-zh.png)
+
+</details>
 
 1. 允许相机权限，需要录音时允许麦克风权限。用 USB 连接头环并允许 App 访问 USB 设备。关闭其他占用设备的应用。
 2. 确认**左画面**和**右画面**持续更新。依次遮住两颗镜头，确认左右对应佩戴者的方向。
@@ -235,7 +240,12 @@ gio launch "$HOME/.local/share/applications/ego-camera-calibration.desktop"
 
 用数据线将头环直接连接 Linux。关闭其他占用设备的程序。配置完 USB 权限后重新插拔，若用户组变更则注销并重新登录。确认本地页面显示 PROCESS-WAIT，左右预览持续更新。浏览器端口可能变化，以启动器给出的本机地址为准。
 
-<a href="docs/assets/calibration-quickstart.png"><img src="docs/assets/calibration-quickstart.png" width="700" alt="Linux 标定预览、标定类型、操作、设备号和标定板尺寸输入"></a>
+<details>
+<summary>查看 Linux 标定界面</summary>
+
+[![Linux 标定预览、标定类型、操作、设备号和标定板尺寸输入](docs/assets/calibration-quickstart.png)](docs/assets/calibration-quickstart.png)
+
+</details>
 
 ### 准备标定板
 
