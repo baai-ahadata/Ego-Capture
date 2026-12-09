@@ -7,7 +7,7 @@
 一套低成本的第一人称数据采集方案，全套流程均可获取：打印外壳、Android 采集 App 与 Ubuntu 标定。
 
 - **低成本** —— 零件约 ¥1,200（不含手机），无需定制加工。
-- **开源** —— 采集 App Apache-2.0；外壳 CAD（STEP + STL）CERN-OHL-S-2.0；标定与教程可获取。
+- **全套流程** —— 外壳 CAD（STEP + STL）、采集 App、标定与教程均可获取。
 - **插手机即用** —— 一根 USB-C 线接手机录制，标定在 Ubuntu 上完成。
 
 <p align="center">
@@ -102,8 +102,8 @@
 
 ## 许可
 
-- Android 采集 App 与脚本 —— [Apache-2.0](LICENSE)。
-- 外壳 CAD（STEP 与 STL）—— [CERN-OHL-S-2.0](LICENSE-hardware)。
-- 仓库内第三方源码保留各自许可；YLX-2UQ2 双目套件不在上述许可范围内。
+| 采集 App | 外壳 CAD |
+|---|---|
+| [Apache-2.0](LICENSE) | [CERN-OHL-S-2.0](LICENSE-hardware) |
 
-教程与照片随项目发布，转载或复用请注明来源。
+仓库内第三方源码保留各自许可；YLX-2UQ2 双目套件不在上述许可范围内。教程与照片可复用，请注明来源。
