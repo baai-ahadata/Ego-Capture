@@ -51,6 +51,16 @@ assets and checksums were verified without authentication; the APK checksum
 matches. Source pull requests remain the review path, and publication is a
 separate action.
 
+## Build provenance
+
+Candidates published on 2026-11-15:
+
+- Android: code20 / 0.3.9-english-default, branch `feat/english-default-code20`, commit `2cfe1d7b8ceac0884c5547eaec9e0044ef9563a5`, tag `v0.3.9-code20`.
+- APK: `Ego-Capture-code20-debug.apk`, debug-signed, 46 JUnit tests; SHA-256 `04be1bd2231b9c3efd18e127e481c967d81d8370df42563163f70597d3804ddd`.
+- Linux calibration: page `20261115-PROCESS-WAIT`, source commit `e635306745abbe7f25ef06d3822c0608c321358c`, tag `camera-easy-v1.9-bilingual`.
+- Small installer: SHA-256 `9f0a17248aa0fb77ccc9ef32e74a13d06eb482d0a01c8a5c9ec5096a67c903d1`; environment parts `c8b384bd84448a46aa8c939a522840afb62c73351ef47ce81628123ecb69c2c1`.
+- Full Linux ZIP: 1,806,624,824 bytes, SHA-256 `2dac03ce782d2882784e3a9e704ef4c63707fcabb4ac17d54f4439870360046c` (the earlier package without `setsid --wait` was replaced).
+
 ## Reporting an issue
 
 Provide version, device/OS, action, visible error and output path. Send the small review archive/log first; retain large original data privately. Expected files and displayed paths establish workflow completion, not calibration quality acceptance. Independent joint-result review remains optional and collapsed by default.

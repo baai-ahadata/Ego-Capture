@@ -45,6 +45,16 @@
 
 公开的 Linux 安装包在发现不一致后已重建：旧包的三处求解路径缺少 `setsid --wait`。替换后为 1,806,624,824 字节，SHA-256 `2dac03ce782d2882784e3a9e704ef4c63707fcabb4ac17d54f4439870360046c`。所有发布资源与校验值已在未登录状态下核对，APK 校验值一致。源码 PR 仍是评审路径，发布与源码合入是两件事。
 
+## 构建来源
+
+2026-11-15 发布的候选：
+
+- Android：code20 / 0.3.9-english-default，分支 `feat/english-default-code20`，提交 `2cfe1d7b8ceac0884c5547eaec9e0044ef9563a5`，标签 `v0.3.9-code20`。
+- APK：`Ego-Capture-code20-debug.apk`，调试签名，46 项 JUnit；SHA-256 `04be1bd2231b9c3efd18e127e481c967d81d8370df42563163f70597d3804ddd`。
+- Linux 标定：页面 `20261115-PROCESS-WAIT`，源码提交 `e635306745abbe7f25ef06d3822c0608c321358c`，标签 `camera-easy-v1.9-bilingual`。
+- 小安装包：SHA-256 `9f0a17248aa0fb77ccc9ef32e74a13d06eb482d0a01c8a5c9ec5096a67c903d1`；环境分卷 `c8b384bd84448a46aa8c939a522840afb62c73351ef47ce81628123ecb69c2c1`。
+- Linux 完整 ZIP：1,806,624,824 字节，SHA-256 `2dac03ce782d2882784e3a9e704ef4c63707fcabb4ac17d54f4439870360046c`（缺少 `setsid --wait` 的旧包已替换）。
+
 ## 问题反馈
 
 提供版本、设备/系统、操作、可见错误与结果路径，先发小复核包/日志，私人原始大数据单独保留。文件及路径证明流程完成，不等于质量验收。独立联合结果复核保持可选、默认折叠。

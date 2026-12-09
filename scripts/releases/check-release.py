@@ -2,10 +2,10 @@
 """Verify public primary installers before marking README download links available."""
 from pathlib import Path
 import json,urllib.request,urllib.error
-ROOT=Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parent
 REPO='EgoOneLabs/Ego-Capture';TAG='headband-suite-20261115'
 def main():
- expected=json.loads((ROOT/'docs/manifests/SUITE_MANIFEST.json').read_text())
+ expected=json.loads((ROOT/'SUITE_MANIFEST.json').read_text())
  try:
   with urllib.request.urlopen(f'https://api.github.com/repos/{REPO}/releases/tags/{TAG}',timeout=40) as r:release=json.load(r)
  except urllib.error.HTTPError as e:

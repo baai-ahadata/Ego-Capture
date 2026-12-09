@@ -55,7 +55,7 @@ APK 通常位于 `app/build/outputs/apk/debug/app-debug.apk`。首次下载 Mave
 
 ## 4 Linux 程序快照
 
-`docs/downloads/headband-calibration.zip` 为独立 `camera.run` 自解压程序小包，来自标定仓库 PROCESS-WAIT 候选源码归档，不含 1.8 GB Docker 镜像。`BUILD_MANIFEST.json` 记录完整提交与 SHA-256。其内部保留源码和相应许可信息，可用：
+`docs/downloads/headband-calibration.zip` 为独立 `camera.run` 自解压程序小包，来自标定仓库 PROCESS-WAIT 候选源码归档，不含 1.8 GB Docker 镜像。构建来源见[验证与边界](validation.zh-CN.md#构建来源)。其内部保留源码和相应许可信息，可用：
 
 ```bash
 unzip -oq headband-calibration.zip camera.run
@@ -93,7 +93,7 @@ code20 已在工作站构建，46 项 JUnit 全通过；不是仍未构建。当
 | Android 采集 | `app/`：USB、预览、录制、导出与生命周期 |
 | Linux 标定 | Ego-Calib-Tools：采集/导入、任务、日志、结果与环境 |
 | 求解器 | Kalibr、ROS、Docker 及现有库；保留来源与许可 |
-| 文档 | `docs/`：扁平文档、examples、downloads 与 manifests |
+| 文档 | `docs/`：扁平文档、examples 与 downloads |
 
 code20 源码审查（2026-11-15）认为模块划分合适。当前优先项是发布优先的入门路径、精确记录 APK 分支/提交、跨仓库发布物一致、明确的输入契约，以及项目级许可证决定。
 
@@ -103,12 +103,11 @@ code20 源码审查（2026-11-15）认为模块划分合适。当前优先项是
 Ego-Capture/
 ├── app/src/              Android 采集
 ├── third_party/uvcandroid/
-├── scripts/              检出校验与发布工具
+├── scripts/releases/     发布、下载与检查工具
 └── docs/
     ├── *.md              扁平文档，中英对照
     ├── examples/         装配、标定、采集与首页素材
-    ├── downloads/        安装包快照、校验文件、targets/
-    └── manifests/        构建、源码与套件清单
+    └── downloads/        安装包快照、校验文件、targets/
 ```
 
 ## 数据交接

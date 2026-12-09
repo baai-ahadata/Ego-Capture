@@ -89,9 +89,9 @@ Evidence and open items: [Validation](docs/validation.md).
 | Path | Contents |
 |---|---|
 | `app/` | Android capture app (Kotlin, UVC) |
-| `docs/` | Flat guides, `examples/` media, `downloads/` files and `manifests/` |
+| `docs/` | Flat guides, `examples/` media and `downloads/` files |
 | `third_party/` | Vendored UVC sources and their licenses |
-| `scripts/` | Checkout verification and release tooling |
+| `scripts/` | Release and download tooling |
 
 ## Releases and license
 

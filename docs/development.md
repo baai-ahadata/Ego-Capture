@@ -41,7 +41,7 @@ Code20 was subsequently built on the reference workstation with this toolchain: 
 
 Current PROCESS-WAIT source is on `feat/calibration-bilingual-20261115`. UI catalogs are separate from data; switching does not reload or modify parameters, paths or raw logs.
 
-The checked-in [small installer](downloads/headband-calibration.zip) and [manifest](manifests/BUILD_MANIFEST.json) describe the bilingual PROCESS-WAIT source. The local final package contains code20 plus the full image-backed Linux installer; its hashes must be refreshed together after future source changes. The complete suite also includes a verified historical Kalibr image, whose provenance is retained separately.
+The checked-in [small installer](downloads/headband-calibration.zip) and [build provenance](validation.md#build-provenance) describe the bilingual PROCESS-WAIT source. The local final package contains code20 plus the full image-backed Linux installer; its hashes must be refreshed together after future source changes. The complete suite also includes a verified historical Kalibr image, whose provenance is retained separately.
 
 ```bash
 # Check an existing installer without installing it.
@@ -83,7 +83,7 @@ separately: a phone session is not implicitly a synchronized Linux BAG.
 | Android capture | `app/`: USB, preview, recording, export and lifecycle |
 | Linux calibration | Ego-Calib-Tools: capture/import, jobs, logs, results and environment |
 | Solvers | Kalibr, ROS, Docker and existing libraries; retain provenance/licenses |
-| Documentation | `docs/`: flat guides, examples, downloads and manifests |
+| Documentation | `docs/`: flat guides, examples and downloads |
 
 A source review of code20 (2026-11-15) found the module split adequate. Current
 priorities are release-first onboarding, exact APK branch/commit tracking,
@@ -96,12 +96,11 @@ licence decision.
 Ego-Capture/
 ├── app/src/              Android capture
 ├── third_party/uvcandroid/
-├── scripts/              checkout verification and release tooling
+├── scripts/releases/     publish, download and check tooling
 └── docs/
     ├── *.md              flat guides, English + .zh-CN
     ├── examples/         assembly, calibration, capture and README media
-    ├── downloads/        installer snapshot, checksum, targets/
-    └── manifests/        build, source and suite manifests
+    └── downloads/        installer snapshot, checksum, targets/
 ```
 
 ## Data handoff

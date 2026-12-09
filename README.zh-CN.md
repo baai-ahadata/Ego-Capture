@@ -77,9 +77,9 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 | 路径 | 内容 |
 |---|---|
 | `app/` | Android 采集 App（Kotlin、UVC） |
-| `docs/` | 扁平化文档，`examples/` 素材、`downloads/` 文件、`manifests/` 清单 |
+| `docs/` | 扁平化文档，`examples/` 素材、`downloads/` 文件 |
 | `third_party/` | 第三方 UVC 源码及其许可 |
-| `scripts/` | 检出校验与发布工具 |
+| `scripts/` | 发布与下载工具 |
 
 ## 发布与许可
 

@@ -14,7 +14,7 @@
 | [验证与边界（Validation & Limitations）](validation.zh-CN.md) | 实际证据、版本覆盖、未证明事项及当前完成标准 |
 | [开发说明（Development Guide）](development.zh-CN.md) | 架构、目录结构、构建问题与提交 |
 
-仓库内的[安装包快照](downloads/headband-calibration.zip)与[构建清单](manifests/BUILD_MANIFEST.json)描述当前双语 PROCESS-WAIT 源码；code20 与完整镜像包已作为公开预发布上传，版本、附件和安装步骤见[发布下载说明](releases.zh-CN.md)。
+仓库内的[安装包快照](downloads/headband-calibration.zip)与[构建来源](validation.zh-CN.md#构建来源)描述当前双语 PROCESS-WAIT 源码；code20 与完整镜像包已作为公开预发布上传，版本、附件和安装步骤见[发布下载说明](releases.zh-CN.md)。
 
 英文文件为默认，中文对应文件使用 `.zh-CN.md` 后缀。带日期的状态、交接和旧界面记录已在 2026-12 的整理中移除，仍可在 git 历史中查到。当前使用步骤以采集、标定两篇为准；数据格式、验证与开发说明并入对应章节。
 
