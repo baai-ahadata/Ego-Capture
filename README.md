@@ -4,11 +4,11 @@
 
 **Put the camera where the eyes are — record hands, objects and timing in one take.**
 
-A head-mounted stereo-inertial rig you can build yourself: a catalogue stereo kit,
-one printed shell and an Android phone.
+A low-cost egocentric data-capture setup developed on the 2UQ2 stereo kit:
+a printed shell, an Android capture app and Ubuntu calibration.
 
 - **Low cost** — ≈¥1,200 in parts, phone excluded; no custom machining.
-- **Open all the way** — capture app, both shell geometries (STEP + STL), calibration app and AprilGrid targets are published.
+- **Built on 2UQ2** — shell CAD (STEP + STL), capture app and guides published for the 2UQ2 stereo kit.
 - **Plug in and record** — one USB-C cable; the phone records, Ubuntu calibrates.
 
 <p align="center">
@@ -35,7 +35,7 @@ one printed shell and an Android phone.
 | **Shells** | 1116 rectangular · 25° curved (both trial fits) |
 | **Parts** | ≈ ¥1,200, phone excluded |
 
-Easy at every stage: **buy or print** the parts · **one cable** to capture ·
+Easy at every stage: **print the shell** from published files · **one cable** to capture ·
 **print the target** and let the app solve · **one tap** to record.
 
 *Frame rate, weight and storage are measured on the reference build; field of
