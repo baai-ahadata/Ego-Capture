@@ -16,7 +16,9 @@ Three parts make a unit: a catalogue stereo kit, one printed shell, one Android 
   <a href="docs/README.md">Documentation</a> · <a href="#downloads">Downloads</a> · <a href="https://baai-ahadata.github.io/hardware/ego-capture.html">Overview page</a>
 </p>
 
-> [简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">中文</a>
+</p>
 
 ## Overview
 

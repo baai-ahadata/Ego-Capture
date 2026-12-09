@@ -12,7 +12,9 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
   <a href="docs/README.zh-CN.md">使用教程</a> · <a href="#下载">下载</a> · <a href="https://baai-ahadata.github.io/hardware/ego-capture.html">产品页</a>
 </p>
 
-> [English](README.md)
+<p align="center">
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">中文</a>
+</p>
 
 ## 概览
 
