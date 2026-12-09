@@ -8,8 +8,9 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 
 一套头环只需要三样东西：货架双目套件、一版打印外壳、一台 Android 手机。
 
-**状态：** 硬件试装 · APK 预发布（code20）· 标定候选
-[English](README.md) · [使用教程](docs/README.zh-CN.md) · [下载](#下载) · [产品页](https://baai-ahadata.github.io/hardware/ego-capture.html)
+[English](README.md)
+
+[使用教程](docs/README.zh-CN.md) · [下载](#下载) · [产品页](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 ## 概览
 
@@ -44,8 +45,6 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 安装 APK，插一根 USB-C 线，录 20–30 秒。App 会写成一个会话目录：左右视频、IMU 采样、时间戳与元数据。见[采集说明](docs/capture.zh-CN.md)。*界面为中文，右上角可切换英文。*
 
 ### 3 · 正式采集前标定——约一小时
-
-![AprilGrid 标定板](docs/examples/readme/target.jpg)
 
 按 A4、100% 打印 AprilGrid，每台装好的头环在 Ubuntu 上跑一次。见[标定说明](docs/calibration.zh-CN.md)。只想验证硬件的话，可以先录测试片再标定。
 

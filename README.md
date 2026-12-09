@@ -12,8 +12,9 @@ are published.
 
 Three parts make a unit: a catalogue stereo kit, one printed shell, one Android phone.
 
-**Status:** hardware trial fit · APK pre-release (code20) · calibration candidate
-[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Downloads](#downloads) · [Overview page](https://baai-ahadata.github.io/hardware/ego-capture.html)
+[简体中文](README.zh-CN.md)
+
+[Documentation](docs/README.md) · [Downloads](#downloads) · [Overview page](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 ## Overview
 
@@ -55,8 +56,6 @@ one session folder — both videos, IMU samples, timestamps and metadata.
 See [Capture](docs/capture.md). *UI shown in Chinese; the app switches to English.*
 
 ### 3 · Calibrate before real data — about an hour
-
-![AprilGrid calibration target](docs/examples/readme/target.jpg)
 
 Print the AprilGrid on A4 at 100% and run the Ubuntu app once per build. See
 [Calibration](docs/calibration.md). A test recording before calibration is fine
