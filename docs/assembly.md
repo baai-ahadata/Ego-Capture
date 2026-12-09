@@ -11,9 +11,6 @@ strap; the only difference is the shell geometry and the order of the steps.
 
 ## 1116 rectangular assembly
 
-<details>
-<summary>Show the 6 rectangular assembly steps</summary>
-
 **Optional mount.** A sports camera head strap with a tilt-adjustable mount can help position the rectangular enclosure. Check the mount dimensions and attachment method against the enclosure before buying. With both live views open in Ego Capture, tilt the **whole enclosure** until both cameras cover the forward view and the area below that you need to record. Lock the mount, look down and turn your head to check for movement, and route the USB cable clear of the lenses and your line of sight.
 
 #### 1. Lay out the parts
@@ -56,12 +53,7 @@ Fasten the cover and strap, then connect the phone with the USB data cable. Open
 
 *This image shows the finished 1116 rectangular stereo headband after assembly (reconstructed from photos of the prototype). The two front lenses, top strap loop, and openings on the left side of the image are visible.*
 
-</details>
-
 ## 25° curved assembly
-
-<details>
-<summary>Show the 4 curved assembly steps</summary>
 
 #### 1. Lay out the curved shells and stereo kit
 
@@ -90,8 +82,6 @@ Check for pinched cables, then secure the shell and strap. Connect the phone and
 ![Assembled 25° curved stereo headband](examples/assembly/2UQ2-curved-25deg-assembled.webp)
 
 *Assembled 25° curved stereo headband (retouched reference photo), showing the two front cameras, top vents, and rear strap.*
-
-</details>
 
 ---
 

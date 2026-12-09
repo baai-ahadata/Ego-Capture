@@ -71,11 +71,9 @@ bash camera.run
 
 For an update, finish current recording/calculation and exit the old launcher with Ctrl+C first. Existing data is retained; actual paths may follow a reused container mount.
 
-<details><summary>Advanced: lightweight update with an existing environment</summary>
+### Advanced: lightweight update with an existing environment
 
 Download [install-calibration.sh](downloads/install-calibration.sh), [headband-calibration.zip](downloads/headband-calibration.zip) and its [checksum](downloads/headband-calibration.zip.sha256) into one directory, then run `bash install-calibration.sh` there. This small package does not contain the image. On a new machine, it downloads verified historical environment parts and extracts only the image, without executing the old app. The checked-in snapshot contains PROCESS-WAIT, including bilingual UI and correct waiting for calculation subprocesses. Developers should use the [Development Guide](development.md).
-
-</details>
 
 ## 3. Open, change language and exit
 
@@ -192,7 +190,7 @@ A term marked **Not identified** does not establish a faulty sensor. Retain the 
 
 The existing-data analysis page currently lacks the same generation button. The optional command below calls the installed fitting module without recording again.
 
-<details><summary>Experimental fallback for an existing IMU analysis result</summary>
+#### Experimental fallback for an existing IMU analysis result
 
 Copy the real result path from **Open result folder**. It must contain `imu-allan.csv` and `imu-analysis.json`. Reuse an existing experimental YAML rather than regenerating it.
 
@@ -226,8 +224,6 @@ PYCODE
 ```
 
 Insufficient data or an unsuccessful fit can still cause rejection. This is an experimental workflow, not a way to bypass noise-observation requirements.
-
-</details>
 
 ## 7. Camera–IMU: record and calculate
 

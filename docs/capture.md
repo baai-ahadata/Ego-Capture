@@ -58,7 +58,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 [Current download status and checksums](../README.md#downloads)
 
-<details><summary>Optional: install using ADB on Linux</summary>
+### Optional: install using ADB on Linux
 
 Enable Developer options and USB debugging on the phone. Connect it to the computer and approve the computer's debugging request on the phone.
 
@@ -70,10 +70,7 @@ adb install -r "$(xdg-user-dir DOWNLOAD)/Ego-Capture-code20-debug.apk"
 
 Proceed only when the device state is `device`. With multiple phones, use `adb -s ACTUAL_SERIAL ...`. Back up before troubleshooting; do not uninstall or clear app data as a routine fix.
 
-</details>
-
 ## 3. Understand the capture screen
-
 
 The single-page interface contains the title/language switch, stereo preview, task and device fields, target save rate, recording controls and final path.
 
@@ -381,8 +378,6 @@ Android/data/com.egouvc.phone/files/
     ├── audio/audio.wav
     └── meta.json
 ```
-
-
 
 ### Linux calibration outputs
 

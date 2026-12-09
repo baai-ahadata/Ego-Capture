@@ -76,14 +76,11 @@ bash camera.run
 
 已有旧工具时，先等待录制和计算结束，在启动终端 Ctrl+C 退出，再运行同一安装入口。旧数据保留，实际数据挂载和结果路径以页面为准。
 
-<details>
-<summary>高级/备用：已有环境的轻量更新与源码部署（Advanced / Fallback）</summary>
+### 高级/备用：已有环境的轻量更新与源码部署
 
 已有 Kalibr 环境或维护者开发时，可下载 [`install-calibration.sh`](downloads/install-calibration.sh)、[`headband-calibration.zip`](downloads/headband-calibration.zip)、[校验文件](downloads/headband-calibration.zip.sha256) 到同一文件夹，在该文件夹运行 `bash install-calibration.sh`。小包不包含镜像；新机缺环境时此入口会联网下载已发布的旧环境分卷，仅提取镜像，不执行旧 App。
 
 源码克隆、分支和工具链见[开发说明](development.zh-CN.md)。普通用户优先使用上面的 Release 完整包。
-
-</details>
 
 ## 3 以后如何启动和退出
 
@@ -98,7 +95,6 @@ gio launch "$HOME/.local/share/applications/ego-camera-calibration.desktop"
 出现 USB 权限提示时按指引操作；首次可重新插拔头环，必要时注销并登录以生效 docker/video 用户组。画面和状态都正常后再开始，不要同时启动多个实例。
 
 ## 4 认识页面和两种操作方式
-
 
 图示来自 LOCAL-IMPORT 版，按钮位置和模块选择仍适用；当前 PROCESS-WAIT 版允许第三步先录制，录制按钮名称随参数是否齐全变化。
 
@@ -203,8 +199,7 @@ gio launch "$HOME/.local/share/applications/ego-camera-calibration.desktop"
 
 **已有 IMU 数据重算的页面目前没有相同的实验生成按钮。** 若已有结果缺少候选、又明确要做实验流程验证，可使用下面的备用命令；它调用已安装版本自带的同一拟合模块，不需要重新录制。否则先保留结果，待有适用 YAML 后再算第三步。
 
-<details>
-<summary>备用：从已有 IMU 分析结果生成实验权重（Experimental Fallback）</summary>
+#### 备用：从已有 IMU 分析结果生成实验权重
 
 先在页面点击“打开结果文件夹”，复制这次分析结果的真实目录。目录中必须已有 `imu-allan.csv` 和 `imu-analysis.json`，不是仅有原始 CSV 的录制目录。如果已有 `imu-experimental.yaml`，直接复用，不要再次生成。
 
@@ -242,8 +237,6 @@ PYCODE
 ```
 
 实验拟合仍可能因数据支持不足而失败，且不会覆盖已有实验结果。该操作不把实验参数升级为正式噪声验收；生成后仍按上面的第三步输入要求使用。
-
-</details>
 
 ## 7 Camera–IMU 联合标定
 

@@ -31,8 +31,7 @@ Ask the supplier to confirm that the board, camera pair, ribbons and firmware ar
 2. With power disconnected, check lens openings, USB-C plug clearance and ribbon routing before fastening the shell.
 3. Connect the phone. Cover each lens in turn and check that the corresponding preview responds and both keep updating. Recalibrate stereo and camera–IMU after changing camera geometry.
 
-<details>
-<summary>Checksum and hardware specifications</summary>
+### Checksum and hardware specifications
 
 Keep the downloaded hardware ZIPs and checksum file in the same folder. Check that the selected ZIP reports OK.
 
@@ -41,8 +40,6 @@ sha256sum --ignore-missing -c SHA256SUMS
 ```
 
 The reference USB ID is `1bcf:0b15`. Video is 3840 × 1080 MJPEG, split into two 1920 × 1080 views. IMU data comes from the headband over a UVC extension unit (XU). Secure the mainboard and both cameras during joint calibration recording. Moving the board may change camera–IMU extrinsics. The stereo USB workflow and the four-camera Orange Pi / ROS workflow are maintained separately.
-
-</details>
 
 ## Connections
 
