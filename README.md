@@ -4,11 +4,11 @@
 
 **Put the camera where the eyes are — record hands, objects and timing in one take.**
 
-A low-cost egocentric data-capture setup developed on the 2UQ2 stereo kit:
+A low-cost egocentric data-capture setup with the whole workflow accessible:
 a printed shell, an Android capture app and Ubuntu calibration.
 
 - **Low cost** — ≈¥1,200 in parts, phone excluded; no custom machining.
-- **Built on 2UQ2** — shell CAD (STEP + STL), capture app and guides published for the 2UQ2 stereo kit.
+- **Open & easy** — shell CAD (STEP + STL), capture app, calibration and guides all accessible.
 - **Plug in and record** — one USB-C cable; the phone records, Ubuntu calibrates.
 
 <p align="center">
