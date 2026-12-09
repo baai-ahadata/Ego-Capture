@@ -1,8 +1,8 @@
 # 使用教程与部署资料（Documentation & Setup）
 
-[[English]](README.md) [[中文]](README.zh-CN.md)
+[English](README.md) · [中文](README.zh-CN.md)
 
-[[← 项目主页]](../README.zh-CN.md)
+[← 项目主页](../README.zh-CN.md)
 
 | 名称 | English | 中文 |
 |---|---|---|

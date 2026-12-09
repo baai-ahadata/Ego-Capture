@@ -1,8 +1,8 @@
 # Hardware Setup
 
-[[English]](hardware.md) [[中文]](hardware.zh-CN.md)
+[English](hardware.md) · [中文](hardware.zh-CN.md)
 
-[[Docs index]](README.md) [[Next: Assembly]](assembly.md)
+[Docs index](README.md) · [Next: Assembly](assembly.md)
 
 Bill of materials, sourcing and printable shells for the 2UQ2 headband. The
 [assembly guide](assembly.md) has the step-by-step photographs for both designs.

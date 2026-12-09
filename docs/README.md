@@ -1,8 +1,8 @@
 # Documentation & Setup
 
-[[English]](README.md) [[中文]](README.zh-CN.md)
+[English](README.md) · [中文](README.zh-CN.md)
 
-[[← Project README]](../README.md)
+[← Project README](../README.md)
 
 | Guide | English | 中文 |
 |---|---|---|

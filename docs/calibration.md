@@ -1,8 +1,8 @@
 # Camera & IMU Calibration App README
 
-[[English]](calibration.md) [[中文]](calibration.zh-CN.md)
+[English](calibration.md) · [中文](calibration.zh-CN.md)
 
-[[Docs index]](README.md) [[Previous: Capture]](capture.md) [[Next: Development]](development.md)
+[Docs index](README.md) · [Previous: Capture](capture.md) · [Next: Development](development.md)
 
 One Linux app handles **Camera**, **stationary IMU analysis** and **Camera–IMU calibration**. Connect the headband directly to Linux, not through the phone app. The current pre-release is `20261115-PROCESS-WAIT`, with English as the default and a Chinese switch. It has passed all three existing-data calculation workflows on the reference workstation; the complete installer is available as a public pre-release.
 
