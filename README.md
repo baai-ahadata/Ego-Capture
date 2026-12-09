@@ -7,7 +7,7 @@
 A head-mounted stereo-inertial rig you can build yourself: a catalogue stereo kit,
 one printed shell and an Android phone.
 
-- **Low cost** — ≈US$100–200 in parts, phone excluded; no custom machining.
+- **Low cost** — ≈¥1,200 in parts, phone excluded; no custom machining.
 - **Open all the way** — capture app, both shell geometries (STEP + STL), calibration app and AprilGrid targets are published.
 - **Plug in and record** — one USB-C cable; the phone records, Ubuntu calibrates.
 
@@ -33,7 +33,7 @@ one printed shell and an Android phone.
 | **Outputs** | left/right MKV · frame timestamps · IMU CSV · session meta (+WAV when audio is valid) |
 | **Calibration** | AprilGrid 6×6 · Kalibr on Ubuntu |
 | **Shells** | 1116 rectangular · 25° curved (both trial fits) |
-| **Parts** | ≈ US$100–200, phone excluded |
+| **Parts** | ≈ ¥1,200, phone excluded |
 
 Easy at every stage: **buy or print** the parts · **one cable** to capture ·
 **print the target** and let the app solve · **one tap** to record.
