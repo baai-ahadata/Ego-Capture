@@ -73,17 +73,6 @@ if you only want to check the hardware.
 
 Full index: [docs/README.md](docs/README.md).
 
-## Status and scope
-
-| Area | State |
-|---|---|
-| Hardware | Trial fit — printed shells still need a physical build |
-| Capture APK | Pre-release, debug-signed (code20) |
-| Linux calibration | Candidate; reference results only |
-| Verified | 46 JUnit tests, arm64 build, one 35 s phone recording, reference calibration runs |
-
-Evidence and open items: [Validation](docs/validation.md).
-
 ## Repository layout
 
 | Path | Contents |
