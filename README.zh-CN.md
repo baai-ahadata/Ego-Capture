@@ -1,6 +1,6 @@
 # Ego Capture
 
-[![两版装配完成的双目头环](docs/assets/readme/hero.jpg)](https://baai-ahadata.github.io/hardware/ego-capture.html)
+[![两版装配完成的双目头环](docs/examples/readme/hero.jpg)](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 **把相机放到眼睛的位置——一次录下双手、物体与时间。**
 
@@ -9,7 +9,7 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 一套头环只需要三样东西：货架双目套件、一版打印外壳、一台 Android 手机。
 
 **状态：** 硬件试装 · APK 预发布（code20）· 标定候选
-[English](README.md) · [使用教程](docs/README.zh-CN.md) · [发布下载](docs/releases/README.zh-CN.md)
+[English](README.md) · [使用教程](docs/README.zh-CN.md) · [发布下载](docs/releases.zh-CN.md)
 
 ## 概览
 
@@ -33,19 +33,19 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 
 ### 1 · 装配头环——约一个下午
 
-[![零件、主板、相机与装配完成的头环](docs/assets/readme/build-2x2.jpg)](docs/hardware/assembly.zh-CN.md)
+[![零件、主板、相机与装配完成的头环](docs/examples/readme/build-2x2.jpg)](docs/assembly.zh-CN.md)
 
-选 1116 方形或 25° 环形，打印外壳并装配。上面四张图就是完整装配，逐步实拍见[装配说明](docs/hardware/assembly.zh-CN.md)。
+选 1116 方形或 25° 环形，打印外壳并装配。上面四张图就是完整装配，逐步实拍见[装配说明](docs/assembly.zh-CN.md)。
 
 ### 2 · 录一段测试——约 10 分钟
 
-<a href="docs/capture/README.zh-CN.md"><img src="docs/assets/readme/capture-demo.gif" width="320" alt="Ego Capture App 录制一段数据的录屏"></a>
+<a href="docs/capture.zh-CN.md"><img src="docs/examples/readme/capture-demo.gif" width="320" alt="Ego Capture App 录制一段数据的录屏"></a>
 
 安装 APK，插一根 USB-C 线，录 20–30 秒。App 会写成一个会话目录：左右视频、IMU 采样、时间戳与元数据。*界面为中文，右上角可切换英文。*
 
 ### 3 · 正式采集前标定——约一小时
 
-[![AprilGrid 标定板](docs/assets/readme/target.jpg)](docs/calibration/README.zh-CN.md)
+[![AprilGrid 标定板](docs/examples/readme/target.jpg)](docs/calibration.zh-CN.md)
 
 按 A4、100% 打印 AprilGrid，每台装好的头环在 Ubuntu 上跑一次。只想验证硬件的话，可以先录测试片再标定。
 
@@ -53,13 +53,13 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 
 | 文档 | 内容 |
 |---|---|
-| [硬件准备](docs/hardware/README.zh-CN.md) | 材料清单、采购、打印、连接 |
-| [装配](docs/hardware/assembly.zh-CN.md) | 两版外壳，逐步实拍 |
-| [采集](docs/capture/README.zh-CN.md) | APK、权限、录制、拷贝与核对 |
-| [标定](docs/calibration/README.zh-CN.md) | Ubuntu 应用、相机 / IMU / 联合、标定板 |
-| [参考](docs/guides/DATA_FORMAT.zh-CN.md) | 数据格式、时间语义、验证、架构、构建 |
-| [排查](docs/guides/TROUBLESHOOTING.zh-CN.md) | 常见症状与检查顺序 |
-| [发布下载](docs/releases/README.zh-CN.md) | APK、Linux 包、校验值与可用性 |
+| [硬件准备](docs/hardware.zh-CN.md) | 材料清单、采购、打印、连接 |
+| [装配](docs/assembly.zh-CN.md) | 两版外壳，逐步实拍 |
+| [采集](docs/capture.zh-CN.md) | APK、权限、录制、拷贝与核对 |
+| [标定](docs/calibration.zh-CN.md) | Ubuntu 应用、相机 / IMU / 联合、标定板 |
+| [参考](docs/data-format.zh-CN.md) | 数据格式、时间语义、验证、架构、构建 |
+| [排查](docs/troubleshooting.zh-CN.md) | 常见症状与检查顺序 |
+| [发布下载](docs/releases.zh-CN.md) | APK、Linux 包、校验值与可用性 |
 
 完整目录见 [docs/README.zh-CN.md](docs/README.zh-CN.md)。
 
@@ -72,16 +72,16 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 | Linux 标定 | 候选；仅有参考结果 |
 | 已验证 | 46 个 JUnit 测试、arm64 构建、一次 35 秒真机录制、参考标定流程 |
 
-证据与待办见[验证与边界](docs/guides/VALIDATION.zh-CN.md) · [发布审计](docs/guides/RELEASE_AUDIT.zh-CN.md)。
+证据与待办见[验证与边界](docs/validation.zh-CN.md)。
 
 ## 仓库结构
 
 | 路径 | 内容 |
 |---|---|
 | `app/` | Android 采集 App（Kotlin、UVC） |
-| `docs/` | 硬件、采集、标定、发布与开发资料 |
+| `docs/` | 扁平化文档，`examples/` 素材、`downloads/` 文件、`manifests/` 清单 |
 | `third_party/` | 第三方 UVC 源码及其许可 |
-| `scripts/` | 发布与清单工具 |
+| `scripts/` | 检出校验与发布工具 |
 
 ## 发布与许可
 

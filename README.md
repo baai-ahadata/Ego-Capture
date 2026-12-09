@@ -1,6 +1,6 @@
 # Ego Capture
 
-[![The two assembled Ego Capture headbands](docs/assets/readme/hero.jpg)](https://baai-ahadata.github.io/hardware/ego-capture.html)
+[![The two assembled Ego Capture headbands](docs/examples/readme/hero.jpg)](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 **Put the camera where the eyes are — record hands, objects and timing in one take.**
 
@@ -13,7 +13,7 @@ are published.
 Three parts make a unit: a catalogue stereo kit, one printed shell, one Android phone.
 
 **Status:** hardware trial fit · APK pre-release (code20) · calibration candidate
-[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Releases](docs/releases/README.md)
+[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Releases](docs/releases.md)
 
 ## Overview
 
@@ -40,15 +40,15 @@ host / OTG, and Ubuntu for calibration.
 
 ### 1 · Build the headband — about an afternoon
 
-[![Parts, mainboard, cameras and the assembled headband](docs/assets/readme/build-2x2.jpg)](docs/hardware/assembly.md)
+[![Parts, mainboard, cameras and the assembled headband](docs/examples/readme/build-2x2.jpg)](docs/assembly.md)
 
 Pick 1116 rectangular or 25° curved, print the shells and assemble. The four
 frames above are the whole build; the full photo sequence is in
-[Hardware & assembly](docs/hardware/assembly.md).
+[Hardware & assembly](docs/assembly.md).
 
 ### 2 · Record a test take — about 10 minutes
 
-<a href="docs/capture/README.md"><img src="docs/assets/readme/capture-demo.gif" width="320" alt="Screen recording of the Ego Capture app recording a take"></a>
+<a href="docs/capture.md"><img src="docs/examples/readme/capture-demo.gif" width="320" alt="Screen recording of the Ego Capture app recording a take"></a>
 
 Install the APK, plug in one USB-C cable and record 20–30 seconds. The app writes
 one session folder — both videos, IMU samples, timestamps and metadata.
@@ -56,7 +56,7 @@ one session folder — both videos, IMU samples, timestamps and metadata.
 
 ### 3 · Calibrate before real data — about an hour
 
-[![AprilGrid calibration target](docs/assets/readme/target.jpg)](docs/calibration/README.md)
+[![AprilGrid calibration target](docs/examples/readme/target.jpg)](docs/calibration.md)
 
 Print the AprilGrid on A4 at 100% and run the Ubuntu app once per build. A test
 recording before calibration is fine if you only want to check the hardware.
@@ -65,13 +65,13 @@ recording before calibration is fine if you only want to check the hardware.
 
 | Guide | What it covers |
 |---|---|
-| [Hardware](docs/hardware/README.md) | Bill of materials, sourcing, printing, connections |
-| [Assembly](docs/hardware/assembly.md) | Both shell designs, step by step with photographs |
-| [Capture](docs/capture/README.md) | APK, permissions, recording, copying and checking a take |
-| [Calibration](docs/calibration/README.md) | Ubuntu app, camera / IMU / joint, targets |
-| [Reference](docs/guides/DATA_FORMAT.md) | Data formats, timestamps, validation, architecture, build |
-| [Troubleshooting](docs/guides/TROUBLESHOOTING.md) | Symptoms and the first checks to run |
-| [Releases](docs/releases/README.md) | APK, Linux package, checksums, availability |
+| [Hardware](docs/hardware.md) | Bill of materials, sourcing, printing, connections |
+| [Assembly](docs/assembly.md) | Both shell designs, step by step with photographs |
+| [Capture](docs/capture.md) | APK, permissions, recording, copying and checking a take |
+| [Calibration](docs/calibration.md) | Ubuntu app, camera / IMU / joint, targets |
+| [Reference](docs/data-format.md) | Data formats, timestamps, validation, architecture, build |
+| [Troubleshooting](docs/troubleshooting.md) | Symptoms and the first checks to run |
+| [Releases](docs/releases.md) | APK, Linux package, checksums, availability |
 
 Full index: [docs/README.md](docs/README.md).
 
@@ -84,17 +84,16 @@ Full index: [docs/README.md](docs/README.md).
 | Linux calibration | Candidate; reference results only |
 | Verified | 46 JUnit tests, arm64 build, one 35 s phone recording, reference calibration runs |
 
-Evidence and open items: [Validation](docs/guides/VALIDATION.md) ·
-[Release audit](docs/guides/RELEASE_AUDIT.md).
+Evidence and open items: [Validation](docs/validation.md).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `app/` | Android capture app (Kotlin, UVC) |
-| `docs/` | Hardware, capture, calibration, releases and guides |
+| `docs/` | Flat guides, `examples/` media, `downloads/` files and `manifests/` |
 | `third_party/` | Vendored UVC sources and their licenses |
-| `scripts/` | Release and manifest tooling |
+| `scripts/` | Checkout verification and release tooling |
 
 ## Releases and license
 

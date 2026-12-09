@@ -9,7 +9,7 @@ import sys
 
 def verify(root):
     root = Path(root).resolve()
-    manifest = json.loads((root / 'docs/code19-source-manifest.json').read_text())
+    manifest = json.loads((root / 'docs/manifests/code19-source-manifest.json').read_text())
     problems = []
     for name, expected in manifest['files'].items():
         path = (root / name).resolve()
