@@ -28,7 +28,7 @@ one printed shell and an Android phone.
 | **Field of view** | ≈ 100° diagonal per eye (module spec) |
 | **IMU** | 6-axis, 200 Hz |
 | **Recorder** | Android 12+, arm64-v8a, USB host / OTG; tested Huawei STG-AL00 |
-| **Weight** | 107 g — 25° shell, assembled, strap excluded |
+| **Weight** | 107 g — 25° shell, assembled; ≈120 g with strap |
 | **Storage** | ≈ 21 GB per recorded hour |
 | **Outputs** | left/right MKV · frame timestamps · IMU CSV · session meta (+WAV when audio is valid) |
 | **Calibration** | AprilGrid 6×6 · Kalibr on Ubuntu |
