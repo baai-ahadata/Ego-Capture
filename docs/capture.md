@@ -4,7 +4,7 @@
 
 > **Android phones only:** Android 12 or later, arm64-v8a (64-bit), and USB Host / OTG. The APK does not run on iPhone, iOS or HarmonyOS NEXT.
 
-This guide covers phone installation, connection, recording and backup. Ordinary recording does not require calibration or a Linux computer. The current public pre-release is code20 (`0.3.9-english-default`), package `com.egouvc.phone`. Its build and reference-phone evidence are recorded in Validation. Obtain the APK from Release Downloads.
+This guide covers phone installation, connection, recording and backup. Ordinary recording does not require calibration or a Linux computer. The current public pre-release is code20 (`0.3.9-english-default`), package `com.egouvc.phone`. Its build and reference-phone evidence are recorded in Validation. Obtain the APK from the Downloads section in the project README.
 
 ## Complete your first capture in this order
 
@@ -47,7 +47,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 ### Download on the phone step by step
 
-1. On the Android phone, follow the [release downloads](releases.md) for the current APK and its checksum.
+1. On the Android phone, follow the [Downloads](../README.md#downloads) for the current APK and its checksum.
 2. Tap **Ego-Capture-code20-debug.apk**. Choose this APK to install the app. The Source code archives are developer downloads.
 3. Wait for the download to finish. Open the browser download notification or the phone's file manager and Downloads folder, then tap the APK. Menu names vary between phones.
 4. If installation from this source is blocked, follow the phone's prompt to allow the browser or file manager you used, then return to installation. Debug-build notices vary by phone; check the release page, filename and version.
@@ -56,7 +56,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 **Checkpoint**: the app opens and both camera views update continuously. If either condition fails, use section 8 before recording.
 
-[Current download status and checksums](releases.md)
+[Current download status and checksums](../README.md#downloads)
 
 <details><summary>Optional: install using ADB on Linux</summary>
 

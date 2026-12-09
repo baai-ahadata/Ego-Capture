@@ -9,7 +9,7 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 一套头环只需要三样东西：货架双目套件、一版打印外壳、一台 Android 手机。
 
 **状态：** 硬件试装 · APK 预发布（code20）· 标定候选
-[English](README.md) · [使用教程](docs/README.zh-CN.md) · [发布下载](docs/releases.zh-CN.md) · [产品页](https://baai-ahadata.github.io/hardware/ego-capture.html)
+[English](README.md) · [使用教程](docs/README.zh-CN.md) · [下载](#下载) · [产品页](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 ## 概览
 
@@ -57,7 +57,6 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 | [装配](docs/assembly.zh-CN.md) | 两版外壳，逐步实拍 |
 | [采集](docs/capture.zh-CN.md) | APK、权限、录制、拷贝与核对 |
 | [标定](docs/calibration.zh-CN.md) | Ubuntu 应用、相机 / IMU / 联合、标定板 |
-| [发布下载](docs/releases.zh-CN.md) | APK、Linux 包、校验值与可用性 |
 
 完整目录见 [docs/README.zh-CN.md](docs/README.zh-CN.md)。
 
@@ -81,10 +80,17 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 | `third_party/` | 第三方 UVC 源码及其许可 |
 | `scripts/` | 发布与下载工具 |
 
-## 发布与许可
+## 下载
 
-- [硬件发布](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208) —— STEP / STL 外壳
-- [采集 APK](https://github.com/baai-ahadata/Ego-Capture/releases/tag/v0.3.9-code20-apk) —— 调试签名预发布版
-- [标定工具](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/tag/camera-easy-v1.9-bilingual) —— Ubuntu 安装包
+当前为公开预发布。大文件放在 Release 页面，不进仓库。
+
+- **安卓采集 App** —— [APK v0.3.9-code20](https://github.com/baai-ahadata/Ego-Capture/releases/tag/v0.3.9-code20-apk)，调试签名，SHA-256 见发布页。安装步骤：[采集说明](docs/capture.zh-CN.md#2-下载和安装-apk)。
+- **Linux 标定包** —— [camera-easy-v1.9-bilingual](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/tag/camera-easy-v1.9-bilingual)，`camera.zip`（约 1.8 GB），校验文件同页提供。安装步骤：[标定说明](docs/calibration.zh-CN.md#2-下载安装与更新download-install)。
+- **可打印外壳** —— [hardware-2uq2-20261208](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)，STEP 与 STL。材料与打印：[硬件准备](docs/hardware.zh-CN.md)。
+- **标定板** —— [A4 与大版 PDF/YAML](docs/calibration.zh-CN.md#11-标定板与实际尺寸)。
+
+维护者发布前需确认再分发权限。正式签名、全新系统安装和标定精度分别验收；原始录制与测试构建留在工作站。
+
+## 许可
 
 第三方组件保留各自许可。仓库目前没有覆盖整个项目的顶层许可证。

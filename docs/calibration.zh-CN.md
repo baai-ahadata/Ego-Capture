@@ -1,6 +1,6 @@
 [English](calibration.md)
 
-> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[项目下载说明](releases.zh-CN.md)。
+> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[下载章节](../README.zh-CN.md#下载)。
 
 # 相机与 IMU 标定 App 使用教程（Camera & IMU Calibration App README）
 

@@ -60,5 +60,5 @@ Initially allow at least 30 GiB for Linux deployment, plus recording/import spac
 
 For stationary IMU recording, disable sleep, maintain power, use a stable surface and leave the cable slack. Do not touch the device or table. No forced level orientation or warm-up countdown is required. Two to three hours is recommended for long-term noise observation; custom durations are supported.
 
-Next: [Assembly](assembly.md), [Downloads](releases.md), [Calibration targets](calibration.md#11-calibration-targets), [Capture](capture.md), or [Calibration](calibration.md).
+Next: [Assembly](assembly.md), [Downloads](../README.md#downloads), [Calibration targets](calibration.md#11-calibration-targets), [Capture](capture.md), or [Calibration](calibration.md).
 

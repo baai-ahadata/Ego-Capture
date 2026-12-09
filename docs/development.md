@@ -2,7 +2,7 @@
 
 [简体中文](development.zh-CN.md) · [Project overview](../README.md)
 
-Ordinary users should use [Release packages](releases.md). This repository owns Android capture; [Ego-Calib-Tools](https://github.com/EgoOneLabs/Ego-Calib-Tools) owns Linux calibration. Android source/documentation and Linux source are reviewed in their respective repository branches/PRs, without automatic merges to main.
+Ordinary users should use [Downloads](../README.md#downloads). This repository owns Android capture; [Ego-Calib-Tools](https://github.com/EgoOneLabs/Ego-Calib-Tools) owns Linux calibration. Android source/documentation and Linux source are reviewed in their respective repository branches/PRs, without automatic merges to main.
 
 ## Source versions
 

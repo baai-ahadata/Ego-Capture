@@ -13,7 +13,7 @@ are published.
 Three parts make a unit: a catalogue stereo kit, one printed shell, one Android phone.
 
 **Status:** hardware trial fit · APK pre-release (code20) · calibration candidate
-[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Releases](docs/releases.md) · [Overview page](https://baai-ahadata.github.io/hardware/ego-capture.html)
+[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Downloads](#downloads) · [Overview page](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 ## Overview
 
@@ -70,7 +70,6 @@ if you only want to check the hardware.
 | [Assembly](docs/assembly.md) | Both shell designs, step by step with photographs |
 | [Capture](docs/capture.md) | APK, permissions, recording, copying and checking a take |
 | [Calibration](docs/calibration.md) | Ubuntu app, camera / IMU / joint, targets |
-| [Releases](docs/releases.md) | APK, Linux package, checksums, availability |
 
 Full index: [docs/README.md](docs/README.md).
 
@@ -94,11 +93,24 @@ Evidence and open items: [Validation](docs/validation.md).
 | `third_party/` | Vendored UVC sources and their licenses |
 | `scripts/` | Release and download tooling |
 
-## Releases and license
+## Downloads
 
-- [Hardware release](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208) — STEP / STL shells
-- [Capture APK](https://github.com/baai-ahadata/Ego-Capture/releases/tag/v0.3.9-code20-apk) — debug-signed pre-release
-- [Calibration tool](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/tag/camera-easy-v1.9-bilingual) — Ubuntu package
+Current public pre-release. Large packages live on the release pages, not in this
+repository.
 
-Third-party components retain their respective licenses. The repository
-currently has no single top-level license covering the full project.
+- **Android capture app** — [APK v0.3.9-code20](https://github.com/baai-ahadata/Ego-Capture/releases/tag/v0.3.9-code20-apk),
+  debug-signed, SHA-256 on the release page. Install steps: [Capture](docs/capture.md#2-install-the-apk).
+- **Linux calibration package** — [camera-easy-v1.9-bilingual](https://github.com/EgoOneLabs/Ego-Calib-Tools/releases/tag/camera-easy-v1.9-bilingual),
+  `camera.zip` (~1.8 GB) with its checksum beside it. Install steps: [Calibration](docs/calibration.md#2-download-install-and-update).
+- **Printable shells** — [hardware-2uq2-20261208](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208),
+  STEP and STL. Materials and printing: [Hardware](docs/hardware.md).
+- **Calibration targets** — [A4 and 700 mm PDF/YAML](docs/calibration.md#11-calibration-targets).
+
+Maintainers confirm redistribution permissions before publication. Production
+signing, fresh-machine installation and calibration accuracy are accepted
+separately; keep raw recordings and test builds on the workstation.
+
+## License
+
+Third-party components retain their respective licenses. The repository currently
+has no single top-level license covering the full project.
