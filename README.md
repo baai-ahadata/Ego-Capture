@@ -125,6 +125,10 @@ Check for pinched cables, then secure the shell and strap. Connect the phone and
 
 [![Close the shell and check both previews](docs/assets/assembly/ring-4.jpg)](docs/assets/assembly/ring-4.jpg)
 
+![Assembled 25° curved stereo headband](docs/assets/assembly/2UQ2-curved-25deg-assembled.webp)
+
+*Assembled 25° curved stereo headband (retouched reference photo), showing the two front cameras, top vents, and rear strap.*
+
 </details>
 
 ## 3 Android capture
