@@ -125,6 +125,10 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 [![合壳并检查双目画面](docs/assets/assembly/ring-4.jpg)](docs/assets/assembly/ring-4.jpg)
 
+![25° 环形双目头环装配完成外观](docs/assets/assembly/2UQ2-curved-25deg-assembled.webp)
+
+*25° 环形双目头环装配完成外观（修图示意）。图中可见前侧两颗相机、顶部散热孔和后部绑带。*
+
 </details>
 
 ## 3 Android 采集
