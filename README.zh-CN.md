@@ -46,7 +46,9 @@
 
 ### 2 · 录一段测试——约 10 分钟
 
-<img src="docs/examples/readme/capture-demo.gif" width="320" alt="Ego Capture App 录制一段数据的录屏">
+<p align="center">
+  <img src="docs/examples/readme/capture-demo.gif" width="320" alt="Ego Capture App 录制一段数据的录屏">
+</p>
 
 安装 APK，插一根 USB-C 线，录 20–30 秒。App 会写成一个会话目录：左右视频、IMU 采样、时间戳与元数据。见[采集说明](docs/capture.zh-CN.md)。*界面为中文，右上角可切换英文。*
 

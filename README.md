@@ -52,7 +52,9 @@ frames above are the whole build; the full photo sequence is in
 
 ### 2 · Record a test take — about 10 minutes
 
-<img src="docs/examples/readme/capture-demo.gif" width="320" alt="Screen recording of the Ego Capture app recording a take">
+<p align="center">
+  <img src="docs/examples/readme/capture-demo.gif" width="320" alt="Screen recording of the Ego Capture app recording a take">
+</p>
 
 Install the APK, plug in one USB-C cable and record 20–30 seconds. The app writes
 one session folder — both videos, IMU samples, timestamps and metadata.
