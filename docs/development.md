@@ -1,8 +1,8 @@
 # Development Guide
 
-English | [中文](development.zh-CN.md)
+[[English]](development.md) [[中文]](development.zh-CN.md)
 
-[Docs index](README.md) | [Previous: Calibration](calibration.md) | [Next: Validation](validation.md)
+[[Docs index]](README.md) [[Previous: Calibration]](calibration.md) [[Next: Validation]](validation.md)
 
 Ordinary users should use [Downloads](../README.md#downloads). This repository owns Android capture; [Ego-Calib-Tools](https://github.com/EgoOneLabs/Ego-Calib-Tools) owns Linux calibration. Android source/documentation and Linux source are reviewed in their respective repository branches/PRs, without automatic merges to main.
 

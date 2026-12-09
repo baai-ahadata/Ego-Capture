@@ -1,8 +1,8 @@
 # Assembly
 
-English | [中文](assembly.zh-CN.md)
+[[English]](assembly.md) [[中文]](assembly.zh-CN.md)
 
-[Docs index](README.md) | [Previous: Hardware](hardware.md) | [Next: Capture](capture.md)
+[[Docs index]](README.md) [[Previous: Hardware]](hardware.md) [[Next: Capture]](capture.md)
 
 Two trial-fit designs share one 2UQ2 stereo kit: print one set of shells, then
 follow the photographs. Both sets use the same cameras, ribbons, fasteners and

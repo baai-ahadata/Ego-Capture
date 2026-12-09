@@ -1,8 +1,8 @@
 # 开发与源码说明（Development Guide）
 
-[English](development.md) | 中文
+[[English]](development.md) [[中文]](development.zh-CN.md)
 
-[文档目录](README.zh-CN.md) | [上一篇：标定](calibration.zh-CN.md) | [下一篇：验证与边界](validation.zh-CN.md)
+[[文档目录]](README.zh-CN.md) [[上一篇：标定]](calibration.zh-CN.md) [[下一篇：验证与边界]](validation.zh-CN.md)
 
 本仓库维护 Android 采集 App。Linux 标定工具由 Ego-Calib-Tools 维护，本仓库提供配套教程和可校验的程序快照，Android 源码和文档在同一候选分支检查，Linux 另仓库提交。
 

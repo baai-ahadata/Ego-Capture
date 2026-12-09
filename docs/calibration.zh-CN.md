@@ -1,8 +1,8 @@
 # 相机与 IMU 标定 App 使用教程（Camera & IMU Calibration App README）
 
-[English](calibration.md) | 中文
+[[English]](calibration.md) [[中文]](calibration.zh-CN.md)
 
-[文档目录](README.zh-CN.md) | [上一篇：采集与数据](capture.zh-CN.md) | [下一篇：开发说明](development.zh-CN.md)
+[[文档目录]](README.zh-CN.md) [[上一篇：采集与数据]](capture.zh-CN.md) [[下一篇：开发说明]](development.zh-CN.md)
 
 本文只介绍 Linux 统一标定工具。手机 App 的安装、日常录制和数据导出请看[数据采集 App README（Data Capture App）](capture.zh-CN.md)。
 

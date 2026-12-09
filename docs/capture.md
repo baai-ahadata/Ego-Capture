@@ -1,8 +1,8 @@
 # Data Capture App README
 
-English | [中文](capture.zh-CN.md)
+[[English]](capture.md) [[中文]](capture.zh-CN.md)
 
-[Docs index](README.md) | [Previous: Assembly](assembly.md) | [Next: Calibration](calibration.md)
+[[Docs index]](README.md) [[Previous: Assembly]](assembly.md) [[Next: Calibration]](calibration.md)
 
 > **Android phones only:** Android 12 or later, arm64-v8a (64-bit), and USB Host / OTG. The APK does not run on iPhone, iOS or HarmonyOS NEXT.
 

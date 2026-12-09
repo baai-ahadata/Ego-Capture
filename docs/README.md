@@ -1,6 +1,6 @@
 # Documentation & Setup
 
-English | [中文](README.zh-CN.md)
+[[English]](README.md) [[中文]](README.zh-CN.md)
 
 Start with hardware → assembly → downloads in the [project README](../README.md#downloads) → target printing when needed → installation → recording/calculation → backup. Ordinary users do not need to clone source.
 
