@@ -4,9 +4,11 @@
 
 **把相机放到眼睛的位置——一次录下双手、物体与时间。**
 
-Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备：可打印头环上的两颗同步相机和一颗六轴 IMU，用一根 USB-C 线由 Android 手机录制，在 Ubuntu 上标定。采集 App、两版外壳（STEP + STL）、AprilGrid 标定板和标定工具全部公开。
+一套自己就能装起来的头戴双目惯性设备：货架双目套件、一版打印外壳、一台 Android 手机。
 
-一套头环只需要三样东西：货架双目套件、一版打印外壳、一台 Android 手机。
+- **低成本** —— 零件约 US$100–200（不含手机），无需定制加工。
+- **全套开源** —— 采集 App、两版 STEP/STL 外壳、标定工具与 AprilGrid 标定板全部公开。
+- **插手机即用** —— 一根 USB-C 线接手机录制，标定在 Ubuntu 上完成。
 
 <p align="center">
   <a href="docs/README.zh-CN.md">使用教程</a> · <a href="#下载">下载</a> · <a href="https://baai-ahadata.github.io/hardware/ego-capture.html">产品页</a>

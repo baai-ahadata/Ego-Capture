@@ -4,13 +4,12 @@
 
 **Put the camera where the eyes are — record hands, objects and timing in one take.**
 
-Ego Capture is a head-mounted stereo-inertial capture device for egocentric data:
-two synchronised cameras and a 6-axis IMU on a printed headband, recorded by an
-Android phone over one USB-C cable and calibrated on Ubuntu. The capture app, both
-shell geometries (STEP + STL), the AprilGrid targets and the calibration toolkit
-are published.
+A head-mounted stereo-inertial rig you can build yourself: a catalogue stereo kit,
+one printed shell and an Android phone.
 
-Three parts make a unit: a catalogue stereo kit, one printed shell, one Android phone.
+- **Low cost** — ≈US$100–200 in parts, phone excluded; no custom machining.
+- **Open all the way** — capture app, both shell geometries (STEP + STL), calibration app and AprilGrid targets are published.
+- **Plug in and record** — one USB-C cable; the phone records, Ubuntu calibrates.
 
 <p align="center">
   <a href="docs/README.md">Documentation</a> · <a href="#downloads">Downloads</a> · <a href="https://baai-ahadata.github.io/hardware/ego-capture.html">Overview page</a>
