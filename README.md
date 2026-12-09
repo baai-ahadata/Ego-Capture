@@ -1,6 +1,6 @@
 # Ego Capture
 
-[![The two assembled Ego Capture headbands](docs/examples/readme/hero.jpg)](https://baai-ahadata.github.io/hardware/ego-capture.html)
+![The two assembled Ego Capture headbands](docs/examples/readme/hero.jpg)
 
 **Put the camera where the eyes are — record hands, objects and timing in one take.**
 
@@ -13,7 +13,7 @@ are published.
 Three parts make a unit: a catalogue stereo kit, one printed shell, one Android phone.
 
 **Status:** hardware trial fit · APK pre-release (code20) · calibration candidate
-[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Releases](docs/releases.md)
+[简体中文](README.zh-CN.md) · [Documentation](docs/README.md) · [Releases](docs/releases.md) · [Overview page](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 ## Overview
 
@@ -40,7 +40,7 @@ host / OTG, and Ubuntu for calibration.
 
 ### 1 · Build the headband — about an afternoon
 
-[![Parts, mainboard, cameras and the assembled headband](docs/examples/readme/build-2x2.jpg)](docs/assembly.md)
+![Parts, mainboard, cameras and the assembled headband](docs/examples/readme/build-2x2.jpg)
 
 Pick 1116 rectangular or 25° curved, print the shells and assemble. The four
 frames above are the whole build; the full photo sequence is in
@@ -48,18 +48,19 @@ frames above are the whole build; the full photo sequence is in
 
 ### 2 · Record a test take — about 10 minutes
 
-<a href="docs/capture.md"><img src="docs/examples/readme/capture-demo.gif" width="320" alt="Screen recording of the Ego Capture app recording a take"></a>
+<img src="docs/examples/readme/capture-demo.gif" width="320" alt="Screen recording of the Ego Capture app recording a take">
 
 Install the APK, plug in one USB-C cable and record 20–30 seconds. The app writes
 one session folder — both videos, IMU samples, timestamps and metadata.
-*UI shown in Chinese; the app switches to English.*
+See [Capture](docs/capture.md). *UI shown in Chinese; the app switches to English.*
 
 ### 3 · Calibrate before real data — about an hour
 
-[![AprilGrid calibration target](docs/examples/readme/target.jpg)](docs/calibration.md)
+![AprilGrid calibration target](docs/examples/readme/target.jpg)
 
-Print the AprilGrid on A4 at 100% and run the Ubuntu app once per build. A test
-recording before calibration is fine if you only want to check the hardware.
+Print the AprilGrid on A4 at 100% and run the Ubuntu app once per build. See
+[Calibration](docs/calibration.md). A test recording before calibration is fine
+if you only want to check the hardware.
 
 ## Documentation
 

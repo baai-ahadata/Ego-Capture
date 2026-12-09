@@ -1,6 +1,6 @@
 # Ego Capture
 
-[![两版装配完成的双目头环](docs/examples/readme/hero.jpg)](https://baai-ahadata.github.io/hardware/ego-capture.html)
+![两版装配完成的双目头环](docs/examples/readme/hero.jpg)
 
 **把相机放到眼睛的位置——一次录下双手、物体与时间。**
 
@@ -9,7 +9,7 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 一套头环只需要三样东西：货架双目套件、一版打印外壳、一台 Android 手机。
 
 **状态：** 硬件试装 · APK 预发布（code20）· 标定候选
-[English](README.md) · [使用教程](docs/README.zh-CN.md) · [发布下载](docs/releases.zh-CN.md)
+[English](README.md) · [使用教程](docs/README.zh-CN.md) · [发布下载](docs/releases.zh-CN.md) · [产品页](https://baai-ahadata.github.io/hardware/ego-capture.html)
 
 ## 概览
 
@@ -33,21 +33,21 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 
 ### 1 · 装配头环——约一个下午
 
-[![零件、主板、相机与装配完成的头环](docs/examples/readme/build-2x2.jpg)](docs/assembly.zh-CN.md)
+![零件、主板、相机与装配完成的头环](docs/examples/readme/build-2x2.jpg)
 
 选 1116 方形或 25° 环形，打印外壳并装配。上面四张图就是完整装配，逐步实拍见[装配说明](docs/assembly.zh-CN.md)。
 
 ### 2 · 录一段测试——约 10 分钟
 
-<a href="docs/capture.zh-CN.md"><img src="docs/examples/readme/capture-demo.gif" width="320" alt="Ego Capture App 录制一段数据的录屏"></a>
+<img src="docs/examples/readme/capture-demo.gif" width="320" alt="Ego Capture App 录制一段数据的录屏">
 
-安装 APK，插一根 USB-C 线，录 20–30 秒。App 会写成一个会话目录：左右视频、IMU 采样、时间戳与元数据。*界面为中文，右上角可切换英文。*
+安装 APK，插一根 USB-C 线，录 20–30 秒。App 会写成一个会话目录：左右视频、IMU 采样、时间戳与元数据。见[采集说明](docs/capture.zh-CN.md)。*界面为中文，右上角可切换英文。*
 
 ### 3 · 正式采集前标定——约一小时
 
-[![AprilGrid 标定板](docs/examples/readme/target.jpg)](docs/calibration.zh-CN.md)
+![AprilGrid 标定板](docs/examples/readme/target.jpg)
 
-按 A4、100% 打印 AprilGrid，每台装好的头环在 Ubuntu 上跑一次。只想验证硬件的话，可以先录测试片再标定。
+按 A4、100% 打印 AprilGrid，每台装好的头环在 Ubuntu 上跑一次。见[标定说明](docs/calibration.zh-CN.md)。只想验证硬件的话，可以先录测试片再标定。
 
 ## 使用教程
 
