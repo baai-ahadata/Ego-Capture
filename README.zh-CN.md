@@ -94,6 +94,10 @@ sha256sum --ignore-missing -c SHA256SUMS
 
 [![固定后盖并试拍](docs/assets/assembly/square-6.jpg)](docs/assets/assembly/square-6.jpg)
 
+![1116 方形双目头环装配完成外观](docs/assets/assembly/2UQ2-square-1116-assembled.webp)
+
+*1116 方形双目头环装配完成示意图（根据实物照片重建）。图中可见正面两颗镜头、顶部穿带挂耳和画面左侧的开孔。*
+
 </details>
 
 ### 25° 环形头环装配实拍

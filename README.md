@@ -94,6 +94,10 @@ Fasten the cover and strap, then connect the phone with the USB data cable. Open
 
 [![Secure the cover and test capture](docs/assets/assembly/square-6.jpg)](docs/assets/assembly/square-6.jpg)
 
+![Assembled 1116 rectangular stereo headband](docs/assets/assembly/2UQ2-square-1116-assembled.webp)
+
+*This image shows the finished 1116 rectangular stereo headband after assembly (reconstructed from photos of the prototype). The two front lenses, top strap loop, and openings on the left side of the image are visible.*
+
 </details>
 
 ### 25° curved assembly
