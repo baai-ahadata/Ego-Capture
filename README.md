@@ -12,9 +12,11 @@ are published.
 
 Three parts make a unit: a catalogue stereo kit, one printed shell, one Android phone.
 
-[简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="docs/README.md">Documentation</a> · <a href="#downloads">Downloads</a> · <a href="https://baai-ahadata.github.io/hardware/ego-capture.html">Overview page</a>
+</p>
 
-[Documentation](docs/README.md) · [Downloads](#downloads) · [Overview page](https://baai-ahadata.github.io/hardware/ego-capture.html)
+> [简体中文](README.zh-CN.md)
 
 ## Overview
 
