@@ -84,7 +84,3 @@ Check for pinched cables, then secure the shell and strap. Connect the phone and
 ![Assembled 25° curved stereo headband](examples/assembly/2UQ2-curved-25deg-assembled.webp)
 
 *Assembled 25° curved stereo headband (retouched reference photo), showing the two front cameras, top vents, and rear strap.*
-
----
-
-[← Hardware](hardware.md) · [Docs index](README.md) · [Capture →](capture.md)

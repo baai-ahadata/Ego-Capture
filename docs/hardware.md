@@ -58,9 +58,3 @@ Use only one device-owning program at a time. Grant the requested permissions an
 Initially allow at least 30 GiB for Linux deployment, plus recording/import space indicated by the app. This is a planning recommendation, not a hardware-derived minimum. Phone storage includes both raw Episodes and exports.
 
 For stationary IMU recording, disable sleep, maintain power, use a stable surface and leave the cable slack. Do not touch the device or table. No forced level orientation or warm-up countdown is required. Two to three hours is recommended for long-term noise observation; custom durations are supported.
-
-Next: [Assembly](assembly.md), [Downloads](../README.md#downloads), [Calibration targets](calibration.md#11-calibration-targets), [Capture](capture.md), or [Calibration](calibration.md).
-
----
-
-[Docs index](README.md) · [Assembly →](assembly.md)

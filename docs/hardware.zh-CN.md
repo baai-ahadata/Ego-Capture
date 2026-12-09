@@ -57,15 +57,3 @@ sha256sum --ignore-missing -c SHA256SUMS
 Linux 初次安装建议至少预留 30 GiB，供环境下载、合并和导入使用；这是部署建议，不是由硬件规格推导的固定下限。录制和已有数据导入还需额外空间，按页面提示和实际数据量预留。手机会保留原始 Episode 及导出会话，空间占用不只是两路视频。
 
 长时间 IMU 录制时关闭自动休眠，保持供电，放在稳定台面，线缆留松，不触碰或拖动设备。无需强制水平，也没有软件预热等待。建议记录 2～3 小时以观察长期噪声，自定义时长见标定教程。
-
-## 下一步（Next Steps）
-
-- 手机录制：[数据采集 App README（Data Capture App）](capture.zh-CN.md)。不做标定时无需打印板。
-- 准备板：[标定板说明](calibration.zh-CN.md#11-标定板与实际尺寸)。选择 PDF 与 YAML 配对，打印后实测。
-- Linux 标定：[相机与 IMU 标定 App README（Camera & IMU Calibration App）](calibration.zh-CN.md)。
-
-[返回项目总览（Project Overview）](../README.zh-CN.md)
-
----
-
-[文档目录](README.zh-CN.md) · [装配 →](assembly.zh-CN.md)

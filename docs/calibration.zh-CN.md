@@ -366,8 +366,6 @@ BAG 约定话题为 `/cam0/image_raw`、`/cam1/image_raw`；联合 BAG 另含 `/
 | Linux 安装或 USB 失败 | 检查摘要、磁盘和启动报错；依赖失败时检查 apt 镜像，权限配置后重连 USB |
 | 没有可用的 IMU YAML 或不能开始联合计算 | 查看拟合结果和连续样本时长；核对联合录制、两个匹配的 YAML 和实测板尺寸 |
 
-[返回项目总览](../README.zh-CN.md) · [数据格式](capture.zh-CN.md#9-数据格式与时间语义)
-
 ## 11 标定板与实际尺寸
 
 ### 下载与对应关系
@@ -398,7 +396,3 @@ BAG 约定话题为 `/cam0/image_raw`、`/cam1/image_raw`；联合 BAG 另含 `/
 [Kalibr 标定板说明](https://github.com/ethz-asl/kalibr/wiki/calibration-targets) · [官方板下载与生成器](https://github.com/ethz-asl/kalibr/wiki/downloads) · [联合标定说明](https://github.com/ethz-asl/kalibr/wiki/camera-imu-calibration)
 
 原始生成命令及第三方图案的再分发许可未随 ZIP 提供，本次不新增许可声明；维护者发布前应核对相关许可。公开文件检查不代表对任何打印机、镜头或标定精度的通用验收。
-
----
-
-[← 采集与数据](capture.zh-CN.md) · [文档目录](README.zh-CN.md) · [开发说明 →](development.zh-CN.md)

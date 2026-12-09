@@ -369,7 +369,3 @@ Camera: keep the headband fixed and move the target. Camera–IMU: keep the targ
 [Kalibr targets](https://github.com/ethz-asl/kalibr/wiki/calibration-targets) · [Official downloads/generator](https://github.com/ethz-asl/kalibr/wiki/downloads) · [Camera–IMU method](https://github.com/ethz-asl/kalibr/wiki/camera-imu-calibration)
 
 The original generation command and complete redistribution-license record were not supplied with the ZIP. Maintainers must check applicable permissions before a formal release; this change does not invent a license.
-
----
-
-[← Capture](capture.md) · [Docs index](README.md) · [Development →](development.md)

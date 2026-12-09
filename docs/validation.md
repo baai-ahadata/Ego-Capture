@@ -66,7 +66,3 @@ Candidates published on 2026-11-15:
 ## Reporting an issue
 
 Provide version, device/OS, action, visible error and output path. Send the small review archive/log first; retain large original data privately. Expected files and displayed paths establish workflow completion, not calibration quality acceptance. Independent joint-result review remains optional and collapsed by default.
-
----
-
-[← Development](development.md) · [Docs index](README.md)

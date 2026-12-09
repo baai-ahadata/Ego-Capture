@@ -411,7 +411,3 @@ Paths start at the data root displayed by the app. A reused workstation can have
 ```
 
 IMU candidate noise YAML is conditional on adequate fitting evidence. Failed jobs can retain only status/log files. Joint recordings before processing live under camera_imu/<device>/<recording>/. Exact report prefixes may vary for older data; use the displayed result links.
-
----
-
-[← Assembly](assembly.md) · [Docs index](README.md) · [Calibration →](calibration.md)

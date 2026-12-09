@@ -79,7 +79,6 @@ adb install -r "$(xdg-user-dir DOWNLOAD)/Ego-Capture-code20-debug.apk"
 
 ## 3 认识采集界面
 
-
 上方手机图从上到下是标题和语言切换、左右并排预览、任务名与设备号、目标保存帧率、开始与停止、保存位置。界面保持竖屏单页；输入名称时预览会随软键盘缩小，收起键盘后恢复。
 
 | 设置 | 填写方式 |
@@ -249,8 +248,6 @@ adb shell mkdir -p /sdcard/Android/data/com.egouvc.phone/files/calibrations &&
 | 找不到 APK 或摘要不匹配 | 暂停安装，只用发布页中下载完整且校验匹配的 APK |
 | ADB 显示 `unauthorized` 或 `offline` | 解锁手机，授权电脑，用数据线重新连接 |
 
-[返回项目总览](../README.zh-CN.md) · [相机与 IMU 标定 App README（Camera & IMU Calibration App）](calibration.zh-CN.md)
-
 ## 9 数据格式与时间语义
 
 本文说明 Android code20 和 Linux 标定工具 20261115-PROCESS-WAIT 的数据契约。两者服务同一套头环，但采集格式和时间依据不同，不能仅改扩展名互相替代。
@@ -398,7 +395,6 @@ Android/data/com.egouvc.phone/files/
     └── meta.json
 ```
 
-
 ### Linux 标定输出目录树
 
 根目录以页面显示为准，复用工作站可能沿用旧路径。导入计算使用 imports/<module>/<job>/。
@@ -429,7 +425,3 @@ Android/data/com.egouvc.phone/files/
 ```
 
 IMU 噪声候选 YAML 在拟合依据充分时生成。失败任务可能只有状态和日志。联合原始录制位于 camera_imu/<device>/<recording>/。旧数据的报告前缀可能不同，以页面链接为准。
-
----
-
-[← 装配](assembly.zh-CN.md) · [文档目录](README.zh-CN.md) · [标定 →](calibration.zh-CN.md)

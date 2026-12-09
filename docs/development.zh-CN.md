@@ -121,7 +121,3 @@ Ego-Capture/
 ## 构建问题
 
 Gradle 在编译前失败时，检查 JDK 17、SDK/NDK 路径、首次依赖下载和环境能否创建本地套接字。`local.properties` 只保留在本机，不要提交签名密钥。
-
----
-
-[← 标定](calibration.zh-CN.md) · [文档目录](README.zh-CN.md) · [验证与边界 →](validation.zh-CN.md)

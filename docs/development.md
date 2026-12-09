@@ -117,7 +117,3 @@ backup.
 If Gradle fails before compilation, check JDK 17 and the SDK/NDK paths, first-time
 dependency downloads and whether the environment can open local sockets. Keep
 `local.properties` machine-local and never commit signing keys.
-
----
-
-[← Calibration](calibration.md) · [Docs index](README.md) · [Validation →](validation.md)
