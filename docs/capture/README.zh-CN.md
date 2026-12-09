@@ -1,6 +1,6 @@
 [English](README.md)
 
-> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[项目下载说明](../../README.zh-CN.md#下载校验和安装-code20)。
+> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[项目下载说明](../releases/README.zh-CN.md)。
 
 # 数据采集 App 使用教程（Data Capture App README）
 
@@ -55,7 +55,7 @@
 
 ### 用手机浏览器一步一步下载
 
-1. 在安卓手机上按[首页 APK 下载和校验说明](../../README.zh-CN.md#下载校验和安装-code20)获取安装包。
+1. 在安卓手机上按[发布下载说明](../releases/README.zh-CN.md)获取当前 APK 和校验文件。
 2. 点文件名 **Ego-Capture-code20-debug.apk**。如果只下载这个 App，就选这个 APK。`Source code (zip)` 用于开发，无法点击安装成手机 App。
 3. 等浏览器下载完成。进入手机的“文件管理 → 下载”，或者点浏览器下载通知，再点击这个 APK。不同手机菜单名称可能略有差异。
 4. 若提示不允许此来源安装，按提示进入设置，允许刚才使用的浏览器或文件管理器安装，再返回安装页面。调试签名版本的系统提示可能因手机品牌而不同，先核对下载页、文件名和版本。
@@ -64,7 +64,7 @@
 
 **本步检查点**：App 能打开，左右两路都能看到持续变化的画面。未满足时先看第 8 节排障，再录制。
 
-[当前下载与校验说明](../../README.zh-CN.md#下载校验和安装-code20)
+[当前下载与校验说明](../releases/README.zh-CN.md)
 
 使用 Linux 和 ADB 安装是可选方式。先在手机启用开发者选项和 USB 调试，再连接电脑并允许调试授权：
 
@@ -162,7 +162,51 @@ adb shell ls /sdcard/Android/data/com.egouvc.phone/files/data/test_first
 
 ### 复制完整录制
 
-按[首页的拷贝与核对步骤](../../README.zh-CN.md#拷贝并核对会话)备份正式会话和原始 Episode。
+正式会话在 `/sdcard/Android/data/com.egouvc.phone/files/data/<任务>/<设备>_session_<时间>/`，原始录制保留在 `files/episodes/`。保存完成后断开头环，将已解锁的手机连到电脑，开启**开发者选项 → USB 调试**并授权本电脑。在 Ubuntu 执行：
+
+```bash
+sudo apt-get update && sudo apt-get install -y adb ffmpeg
+adb devices -l
+```
+
+手机状态显示 `device` 后继续。连接多台设备时，将下方的 `adb` 改为 `adb -s ACTUAL_SERIAL`。
+
+```bash
+(
+  set -eu
+  PHONE_ROOT=/sdcard/Android/data/com.egouvc.phone/files
+  BACKUP=$(mktemp -d "$HOME/EgoCapture-backup-XXXXXX")
+  printf 'Backup directory: %s\n' "$BACKUP"
+  for directory in data episodes; do
+    if ! adb pull "$PHONE_ROOT/$directory" "$BACKUP/"; then
+      printf 'Failed to copy %s. Partial backup kept at %s\n' "$directory" "$BACKUP" >&2
+      exit 1
+    fi
+  done
+)
+```
+
+将 `SESSION` 改成拷贝后的实际会话目录，在 Bash 执行：
+
+```bash
+(
+  set -euo pipefail
+  SESSION="/actual/path/to/copied/session"
+  for eye in left right; do
+    ffmpeg -v error -xerror -i "$SESSION/videos/$eye.mkv" -f null -
+    frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+      -show_entries stream=nb_read_frames -of csv=p=0 "$SESSION/videos/$eye.mkv")
+    timestamps=$(wc -l < "$SESSION/timestamps/${eye}_timestamps.txt")
+    printf '%s: %s frames, %s timestamps\n' "$eye" "$frames" "$timestamps"
+    test "$frames" -gt 0 && test "$frames" -eq "$timestamps" || exit 1
+  done
+  cmp "$SESSION/timestamps/left_timestamps.txt" "$SESSION/timestamps/right_timestamps.txt"
+)
+```
+
+- 两路视频应能解码。逐路核对视频帧数和时间戳行数，并检查帧索引对应、时间戳递增。左右目来自同一张原始双目图像。
+- 在 `meta.json` 核对导出状态、实际保存帧率、跳过的帧、样本数和时间来源。检查 `imu/imu0.csv`、`imu/imu_raw_counts.csv`。IMU 使用包级主机时间，姿态字段的零值为占位。若报告音频有效，保留 WAV 和 `audio/audio_metadata.json`。
+- 备份完整会话、原始 Episode 和诊断文件。若看到 `.partial` 或状态不完整，先保留原始 Episode，再查可用空间和错误详情。
 
 ## 6 怎么确认这次保存完成
 
@@ -185,7 +229,12 @@ ffmpeg -v error -i "$SESSION/videos/right.mkv" -f null -
 
 ## 7 标定文件如何随采集保存
 
-请参照[首页会话备份与标定参数导入说明](../../README.zh-CN.md#拷贝并核对会话)。
+导出器会把手机应用 `files/calibrations/` 中的全部文件复制进新会话。更换头环或外壳后，如果目录中有旧参数，先用 ADB 把该目录备份到电脑并核对，再将手机上的旧目录改名移出 `calibrations`。准备一个仅含当前设备和装配对应参数的本地 `calibrations` 目录，再执行下面的命令。录一小段，确认正式会话只包含这次导入的参数。
+
+```bash
+adb shell mkdir -p /sdcard/Android/data/com.egouvc.phone/files/calibrations &&
+  adb push calibrations/. /sdcard/Android/data/com.egouvc.phone/files/calibrations/
+```
 
 ## 8 常见问题
 

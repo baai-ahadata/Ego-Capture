@@ -4,19 +4,19 @@
 
 ## Availability
 
-See the main guide for current [Android capture](../../README.md#3-android-capture) and [Linux calibration](../../README.md#4-linux-calibration) downloads and checksums.
+See the main guide for current [Android capture](../capture/README.md) and [Linux calibration](../calibration/README.md) downloads and checksums.
 
 ## Android installation
 
-[Download, verify and install the APK](../../README.md#download-verify-and-install-code20).
+[Download, verify and install the APK](../capture/README.md#2-install-the-apk).
 
 ## Linux installation
 
-[Download, verify and launch the Linux installer](../../README.md#download-verify-install-and-launch).
+[Download, verify and launch the Linux installer](../calibration/README.md#2-download-install-and-update).
 
 ## Targets and documentation
 
-[Download, print and measure the calibration target](../../README.md#prepare-the-target).
+[Download, print and measure the calibration target](../calibration-targets/README.md).
 
 ## Maintainer checks
 

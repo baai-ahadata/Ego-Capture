@@ -1,10 +1,49 @@
 [English](README.md)
 
-# 硬件与场地准备（Hardware Setup README）
+# 硬件与场地准备（Hardware Setup）
 
-请跟随项目首页的[材料清单](../../README.zh-CN.md#材料清单与采购)、[3D 打印文件](../../README.zh-CN.md#两种外壳的-3d-打印文件)、[1116 方形头环装配](../../README.zh-CN.md#1116-方形头环装配实拍)和[25° 环形头环装配](../../README.zh-CN.md#25-环形头环装配实拍)。
+[项目首页](../../README.zh-CN.md) · [装配](assembly.zh-CN.md)
 
-2UQ2 设备识别参考为 `1bcf:0b15`。排线方向、针脚和额定供电以套件和厂商说明为准。外观或设备识别码相同的其他套件，仍需单独确认兼容性。
+2UQ2 头环的材料清单、采购与可打印外壳；两版装配实拍在[装配说明](assembly.zh-CN.md)。
+
+## 材料清单与采购
+
+| 材料 | 数量 | 准备说明 |
+|---|---:|---|
+| 3D 打印内壳和外壳 | 各 1 件 | [下载 STEP / STL](#两种外壳的-3d-打印文件)。两件选同一版。 |
+| YLX-2UQ2 双目套件 | 1 套 | 左右相机各 1 颗、带 IMU 的主板 1 块、配套排线 2 条。确认支持 3840 × 1080 MJPEG 双目输出和 UVC XU IMU。 |
+| 固定件和头带 | 各 1 套 | 螺丝、支柱和头带固定点以实物为准。 |
+| USB 数据线 | 1 条 | 头环接手机或电脑，线材须支持数据传输。 |
+
+采购时请厂商确认主板、两颗相机、两条排线和固件是否配套。[迎龙鑫官网](https://ylxzn.com/) · [YLX-2UQ2 产品询价页](https://chanpin.gongchang.com/show/906649336/) · [邮件询价](mailto:yinglongxin@ylxzn.com)
+
+## 两种外壳的 3D 打印文件
+
+两版均为 **试装版，实物配合待验收**。每个分包都含对应版的内壳和外壳，各有 STEP 和 STL。
+
+| 版本 | 下载 | 装配 |
+|---|---|---|
+| **1116 方形** | [STEP / STL ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-square-1116.zip) | [6 步装配图](assembly.zh-CN.md#1116-方形头环装配实拍) |
+| **25° 环形** | [STEP / STL ZIP](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-curved-25deg.zip) | [4 步装配图](assembly.zh-CN.md#25-环形头环装配实拍) |
+
+[两版整包](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/2UQ2-shells-20261208.zip) · [SHA-256 校验文件](https://github.com/baai-ahadata/Ego-Capture/releases/download/hardware-2uq2-20261208/SHA256SUMS) · [硬件发布页](https://github.com/baai-ahadata/Ego-Capture/releases/tag/hardware-2uq2-20261208)
+
+1. 选同一版内外壳。切片导入 STL，单位用毫米。改设计用 STEP。
+2. 断电试装，检查镜头孔、USB-C 插拔空间和排线走向，再装螺丝合壳。
+3. 接手机，依次遮挡左右镜头，确认对应画面持续更新。相机位置或角度改变后，重新做双目和相机–IMU 标定。
+
+<details>
+<summary>文件校验与硬件规格</summary>
+
+将已下载的硬件 ZIP 和校验文件放在同一目录。确认所选 ZIP 显示校验通过。
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS
+```
+
+参考 USB ID 为 `1bcf:0b15`。视频为 3840 × 1080 MJPEG，左右各 1920 × 1080。IMU 来自头环的 UVC 扩展单元（XU）。联合标定录制时，主板和两颗相机应刚性固定。主板移动后可能需要重做相机–IMU 外参。本项目的双目 USB 工作流与 Orange Pi 四相机 / ROS 工作流分别维护。
+
+</details>
 
 ## 接到哪里（Connections）
 
@@ -29,3 +68,4 @@ Linux 初次安装建议至少预留 30 GiB，供环境下载、合并和导入�
 - Linux 标定：[相机与 IMU 标定 App README（Camera & IMU Calibration App）](../calibration/README.zh-CN.md)。
 
 [返回项目总览（Project Overview）](../../README.zh-CN.md)
+

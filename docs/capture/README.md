@@ -47,7 +47,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 ### Download on the phone step by step
 
-1. On the Android phone, follow the [APK download and verification instructions](../../README.md#download-verify-and-install-code20) in the main guide.
+1. On the Android phone, follow the [release downloads](../releases/README.md) for the current APK and its checksum.
 2. Tap **Ego-Capture-code20-debug.apk**. Choose this APK to install the app. The Source code archives are developer downloads.
 3. Wait for the download to finish. Open the browser download notification or the phone's file manager and Downloads folder, then tap the APK. Menu names vary between phones.
 4. If installation from this source is blocked, follow the phone's prompt to allow the browser or file manager you used, then return to installation. Debug-build notices vary by phone; check the release page, filename and version.
@@ -56,7 +56,7 @@ Huawei STG-AL00 is the tested reference phone. Other models require a short comp
 
 **Checkpoint**: the app opens and both camera views update continuously. If either condition fails, use section 8 before recording.
 
-[Current download status and checksums](../../README.md#download-verify-and-install-code20)
+[Current download status and checksums](../releases/README.md)
 
 <details><summary>Optional: install using ADB on Linux</summary>
 
@@ -155,7 +155,51 @@ If the directory is missing, check the task spelling, the displayed final path a
 
 ### Copy the complete recording
 
-Follow the main guide to [copy and verify the session](../../README.md#copy-and-verify-the-session) and back up both the finalized session and raw Episode.
+The finalized session is under `/sdcard/Android/data/com.egouvc.phone/files/data/<task>/<device>_session_<time>/`. The app also keeps raw recordings in `files/episodes/`. To back up both, disconnect the headband after saving, connect the unlocked phone to the computer, enable **Developer options → USB debugging** and approve this computer. Run on Ubuntu:
+
+```bash
+sudo apt-get update && sudo apt-get install -y adb ffmpeg
+adb devices -l
+```
+
+Continue when the phone state is `device`. For multiple devices, use `adb -s ACTUAL_SERIAL` in the commands below.
+
+```bash
+(
+  set -eu
+  PHONE_ROOT=/sdcard/Android/data/com.egouvc.phone/files
+  BACKUP=$(mktemp -d "$HOME/EgoCapture-backup-XXXXXX")
+  printf 'Backup directory: %s\n' "$BACKUP"
+  for directory in data episodes; do
+    if ! adb pull "$PHONE_ROOT/$directory" "$BACKUP/"; then
+      printf 'Failed to copy %s. Partial backup kept at %s\n' "$directory" "$BACKUP" >&2
+      exit 1
+    fi
+  done
+)
+```
+
+Set `SESSION` to the actual copied session path. Run this in Bash:
+
+```bash
+(
+  set -euo pipefail
+  SESSION="/actual/path/to/copied/session"
+  for eye in left right; do
+    ffmpeg -v error -xerror -i "$SESSION/videos/$eye.mkv" -f null -
+    frames=$(ffprobe -v error -count_frames -select_streams v:0 \
+      -show_entries stream=nb_read_frames -of csv=p=0 "$SESSION/videos/$eye.mkv")
+    timestamps=$(wc -l < "$SESSION/timestamps/${eye}_timestamps.txt")
+    printf '%s: %s frames, %s timestamps\n' "$eye" "$frames" "$timestamps"
+    test "$frames" -gt 0 && test "$frames" -eq "$timestamps" || exit 1
+  done
+  cmp "$SESSION/timestamps/left_timestamps.txt" "$SESSION/timestamps/right_timestamps.txt"
+)
+```
+
+- Both videos should decode. Compare each frame count to its timestamp line count, and check matching frame indices and increasing timestamps. The two eyes originate from the same stereo frame.
+- Inspect `meta.json` for export status, actual saved rate, skipped frames, sample counts and time sources. Check `imu/imu0.csv` and `imu/imu_raw_counts.csv`. The IMU timestamps are packet-level host times, and orientation zeros are placeholders. If audio is reported as valid, keep the WAV and `audio/audio_metadata.json`.
+- Back up the entire session, raw Episode and any diagnostics. If you see `.partial` or incomplete status, retain the raw Episode and check storage and error details.
 
 ## 6. Inspect the export
 
@@ -178,7 +222,12 @@ A successful decoding check does not establish frame rate, synchronization or ca
 
 ## 7. Include calibration files when needed
 
-See the main guide’s [session backup and calibration import instructions](../../README.md#copy-and-verify-the-session).
+The exporter copies all files in the phone app’s `files/calibrations/` directory into each new session. After changing the headband or enclosure, use ADB to back up any existing calibration directory to the computer and verify the backup, then rename the old directory on the phone so it is outside `calibrations`. Prepare a local `calibrations` directory containing only parameters for the current device and assembly. Import it with the commands below, then make a short test recording and check which files the session contains.
+
+```bash
+adb shell mkdir -p /sdcard/Android/data/com.egouvc.phone/files/calibrations &&
+  adb push calibrations/. /sdcard/Android/data/com.egouvc.phone/files/calibrations/
+```
 
 ## 8. Troubleshooting
 
