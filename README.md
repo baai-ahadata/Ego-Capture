@@ -23,19 +23,23 @@ one printed shell and an Android phone.
 
 | | |
 |---|---|
-| **Cameras** | 2 × 1920 × 1080, 30 fps target, stereo over UVC |
-| **IMU** | 6-axis, 200 Hz, via the UVC extension unit |
-| **Recorder** | Android 12+, arm64-v8a, USB host / OTG |
+| **Cameras** | 2 × 1920 × 1080, split from one 3840 × 1080 MJPEG stream |
+| **Frame rate** | 29.24–29.65 fps per eye, measured (30 fps target) |
+| **Field of view** | ≈ 100° diagonal per eye (module spec) |
+| **IMU** | 6-axis, 200 Hz |
+| **Recorder** | Android 12+, arm64-v8a, USB host / OTG; tested Huawei STG-AL00 |
+| **Weight** | 107 g — 25° shell, assembled, strap excluded |
+| **Storage** | ≈ 21 GB per recorded hour |
+| **Outputs** | left/right MKV · frame timestamps · IMU CSV · session meta (+WAV when audio is valid) |
 | **Calibration** | AprilGrid 6×6 · Kalibr on Ubuntu |
 | **Shells** | 1116 rectangular · 25° curved (both trial fits) |
 | **Parts** | ≈ US$100–200, phone excluded |
-| **Reference build** | ≈ 120 g · 5 V from the phone · ~3 h per 64 GB |
 
 Easy at every stage: **buy or print** the parts · **one cable** to capture ·
 **print the target** and let the app solve · **one tap** to record.
 
-*Weight, power and recording time are typical values from the reference build;
-measure your own.*
+*Frame rate, weight and storage are measured on the reference build; field of
+view and IMU rate are module specs. Your print and camera batch will vary.*
 
 ## Quick start
 
