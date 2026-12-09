@@ -1,6 +1,6 @@
 # Release Downloads README
 
-[简体中文](README.zh-CN.md) · [Project overview](../README.md)
+[简体中文](releases.zh-CN.md) · [Project overview](../README.md)
 
 ## Availability
 
@@ -16,7 +16,7 @@ See the main guide for current [Android capture](capture.md) and [Linux calibrat
 
 ## Targets and documentation
 
-[Download, print and measure the calibration target](calibration-targets.md).
+[Download, print and measure the calibration target](calibration.md#11-calibration-targets).
 
 ## Maintainer checks
 

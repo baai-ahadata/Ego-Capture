@@ -1,6 +1,6 @@
 # 发布下载说明（Release Downloads README）
 
-[English](README.md) · [项目总览](../README.zh-CN.md)
+[English](releases.md) · [项目总览](../README.zh-CN.md)
 
 ## 发布状态
 
@@ -16,7 +16,7 @@
 
 ## 标定板与教程
 
-[标定板下载、打印与实测尺寸](calibration-targets.zh-CN.md)。
+[标定板下载、打印与实测尺寸](calibration.zh-CN.md#11-标定板与实际尺寸)。
 
 ## 维护者发布检查
 

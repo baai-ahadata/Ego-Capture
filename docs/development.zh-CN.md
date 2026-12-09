@@ -34,7 +34,7 @@ cd Ego-Capture
 
 APK 通常位于 `app/build/outputs/apk/debug/app-debug.apk`。首次下载 Maven、Gradle、SDK 需要网络；SSL / EOF 错误应先查依赖下载，不要误判为头环故障。构建通过仍需真机验证权限、预览、保存和输出。
 
-详细模块与审查发现见 [架构说明与审查（Architecture Review）](architecture.zh-CN.md)。
+详细模块与审查发现见上文[架构](#架构)一节。
 
 ## 3 源码职责
 
@@ -83,3 +83,38 @@ code20 已在工作站构建，46 项 JUnit 全通过；不是仍未构建。当
 ## 仓库素材
 
 截图与 README 图片统一放在 `examples/`：`examples/calibration`、`examples/capture` 是原始 App 截图，`examples/assembly` 是装配实拍，`examples/readme` 是首页素材。README 的 GIF 是 App 录屏，裁切缩放后生成，命令见英文版。
+
+## 架构
+
+两个应用共用一套头环，但各自维护独立契约。Android 负责 USB 采集、预览、录制、导出与生命周期；Linux 一个应用完成三种标定、任务、日志与结果。Kalibr、ROS 和 Docker 仍是外部依赖，保留各自的来源与许可。两条 USB 链路分别运行，手机会话不会自动变成同步的 Linux BAG。
+
+| 组件 | 归属 |
+|---|---|
+| Android 采集 | `app/`：USB、预览、录制、导出与生命周期 |
+| Linux 标定 | Ego-Calib-Tools：采集/导入、任务、日志、结果与环境 |
+| 求解器 | Kalibr、ROS、Docker 及现有库；保留来源与许可 |
+| 文档 | `docs/`：扁平文档、examples、downloads 与 manifests |
+
+code20 源码审查（2026-11-15）认为模块划分合适。当前优先项是发布优先的入门路径、精确记录 APK 分支/提交、跨仓库发布物一致、明确的输入契约，以及项目级许可证决定。
+
+## 仓库结构
+
+```text
+Ego-Capture/
+├── app/src/              Android 采集
+├── third_party/uvcandroid/
+├── scripts/              检出校验与发布工具
+└── docs/
+    ├── *.md              扁平文档，中英对照
+    ├── examples/         装配、标定、采集与首页素材
+    ├── downloads/        安装包快照、清单、targets/
+    └── manifests/        源码与套件清单
+```
+
+## 数据交接
+
+保留设备编号、装配状态、软件版本、实测几何和输入来源。大文件媒体、BAG 或图像单独存放时，记录路径与 SHA-256。小型复核包不能替代原始数据备份。
+
+## 构建问题
+
+Gradle 在编译前失败时，检查 JDK 17、SDK/NDK 路径、首次依赖下载和环境能否创建本地套接字。`local.properties` 只保留在本机，不要提交签名密钥。

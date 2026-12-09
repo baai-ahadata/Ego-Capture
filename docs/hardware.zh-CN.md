@@ -1,4 +1,4 @@
-[English](README.md)
+[English](hardware.md)
 
 # 硬件与场地准备（Hardware Setup）
 
@@ -64,7 +64,7 @@ Linux 初次安装建议至少预留 30 GiB，供环境下载、合并和导入�
 ## 下一步（Next Steps）
 
 - 手机录制：[数据采集 App README（Data Capture App）](capture.zh-CN.md)。不做标定时无需打印板。
-- 准备板：[标定板 README（Calibration Targets）](calibration-targets.zh-CN.md)。选择 PDF 与 YAML 配对，打印后实测。
+- 准备板：[标定板说明](calibration.zh-CN.md#11-标定板与实际尺寸)。选择 PDF 与 YAML 配对，打印后实测。
 - Linux 标定：[相机与 IMU 标定 App README（Camera & IMU Calibration App）](calibration.zh-CN.md)。
 
 [返回项目总览（Project Overview）](../README.zh-CN.md)

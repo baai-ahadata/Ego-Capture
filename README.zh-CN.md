@@ -57,8 +57,6 @@ Ego Capture 是一台面向第一人称数据的头戴双目惯性采集设备�
 | [装配](docs/assembly.zh-CN.md) | 两版外壳，逐步实拍 |
 | [采集](docs/capture.zh-CN.md) | APK、权限、录制、拷贝与核对 |
 | [标定](docs/calibration.zh-CN.md) | Ubuntu 应用、相机 / IMU / 联合、标定板 |
-| [参考](docs/data-format.zh-CN.md) | 数据格式、时间语义、验证、架构、构建 |
-| [排查](docs/troubleshooting.zh-CN.md) | 常见症状与检查顺序 |
 | [发布下载](docs/releases.zh-CN.md) | APK、Linux 包、校验值与可用性 |
 
 完整目录见 [docs/README.zh-CN.md](docs/README.zh-CN.md)。

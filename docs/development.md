@@ -49,7 +49,7 @@ unzip -oq headband-calibration.zip camera.run
 bash camera.run --check
 ```
 
-Source modules and responsibilities are described in [Architecture](architecture.md). Do not modify solver algorithms as part of documentation/localization work.
+Source modules and responsibilities are described in [Architecture](#architecture). Do not modify solver algorithms as part of documentation/localization work.
 
 ## Contributions and publication
 
@@ -69,3 +69,50 @@ ffmpeg -ss 36 -t 10 -i capture-source.mp4 \
   -vf "crop=580:1140:0:140,scale=360:-1:flags=lanczos,fps=10,split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3" \
   -loop 0 docs/examples/readme/capture-demo.gif
 ```
+
+## Architecture
+
+Two applications share one headband and keep separate contracts. Android owns
+USB acquisition, preview, recording, export and lifecycle. One Linux application
+owns all three calibration modules, jobs, logs and results; Kalibr, ROS and Docker
+remain external dependencies with their own licences. The two USB paths run
+separately: a phone session is not implicitly a synchronized Linux BAG.
+
+| Component | Ownership |
+|---|---|
+| Android capture | `app/`: USB, preview, recording, export and lifecycle |
+| Linux calibration | Ego-Calib-Tools: capture/import, jobs, logs, results and environment |
+| Solvers | Kalibr, ROS, Docker and existing libraries; retain provenance/licenses |
+| Documentation | `docs/`: flat guides, examples, downloads and manifests |
+
+A source review of code20 (2026-11-15) found the module split adequate. Current
+priorities are release-first onboarding, exact APK branch/commit tracking,
+cross-repository package consistency, explicit input contracts and a project-wide
+licence decision.
+
+## Repository layout
+
+```text
+Ego-Capture/
+├── app/src/              Android capture
+├── third_party/uvcandroid/
+├── scripts/              checkout verification and release tooling
+└── docs/
+    ├── *.md              flat guides, English + .zh-CN
+    ├── examples/         assembly, calibration, capture and README media
+    ├── downloads/        installer snapshot, manifest, targets/
+    └── manifests/        source and suite manifests
+```
+
+## Data handoff
+
+Retain device ID, assembly state, software versions, measured geometry and input
+provenance. If large media, BAGs or images are stored separately, record their
+paths and SHA-256 hashes. A small review archive does not replace an original-data
+backup.
+
+## Build problems
+
+If Gradle fails before compilation, check JDK 17 and the SDK/NDK paths, first-time
+dependency downloads and whether the environment can open local sockets. Keep
+`local.properties` machine-local and never commit signing keys.

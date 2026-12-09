@@ -1,6 +1,6 @@
 # Camera & IMU Calibration App README
 
-[简体中文](README.zh-CN.md) · [Project overview](../README.md) · [Phone capture](capture.md)
+[简体中文](calibration.zh-CN.md) · [Project overview](../README.md) · [Phone capture](capture.md)
 
 One Linux app handles **Camera**, **stationary IMU analysis** and **Camera–IMU calibration**. Connect the headband directly to Linux, not through the phone app. The current pre-release is `20261115-PROCESS-WAIT`, with English as the default and a Chinese switch. It has passed all three existing-data calculation workflows on the reference workstation; the complete installer is available as a public pre-release.
 
@@ -35,7 +35,7 @@ The app initially uses English. The real Camera/IMU screenshots supplied with th
 
 Use Ubuntu 22.04/24.04 desktop on x86_64, network access and sudo. Previous new-machine calculation evidence is from Ubuntu 22.04; 24.04 lacks equivalent complete hardware coverage. Allow at least 30 GiB initially, plus the recording/import space shown in the app. Disable sleep for long recordings.
 
-Secure both cameras and the mainboard. Close other apps that own the device. Prepare a flat target for Camera and Camera–IMU; stationary IMU needs no target. Follow [Hardware Setup](hardware.md) and [Target Printing](calibration-targets.md). Measure your printed target: the A4 example is 25 mm / 7.5 mm; the full-size example is 88 mm / 26.4 mm.
+Secure both cameras and the mainboard. Close other apps that own the device. Prepare a flat target for Camera and Camera–IMU; stationary IMU needs no target. Follow [Hardware Setup](hardware.md) and [Calibration targets](#11-calibration-targets). Measure your printed target: the A4 example is 25 mm / 7.5 mm; the full-size example is 88 mm / 26.4 mm.
 
 ## 2. Download, install and update
 
@@ -340,5 +340,34 @@ Optional joint-result review is collapsed at the bottom of step 3. It holds join
 | No preview | Check cable, USB access and competing programs; reconnect without starting duplicate instances |
 | Insufficient disk space | Back up before cleaning or changing disks; do not remove active inputs |
 | Git / rosdep error | Use the current installer and retain the log; do not repeatedly reinstall everything |
+| Linux installer or USB setup fails | Check checksum, free space and the launcher error; check apt mirrors, then reconnect USB after permissions |
+| No valid IMU YAML or joint calculation will not start | Review fits and continuous sample duration; for joint calculation verify the recording, both YAMLs and the measured target |
 
-See [Data Formats](data-format.md) and [Validation and Limits](validation.md).
+See [Data formats](capture.md#9-data-formats-and-timestamps) and [Validation and Limits](validation.md).
+
+## 11. Calibration targets
+
+The four files below are preserved byte-for-byte from the supplied [original ZIP](downloads/targets/april_6x6_4x4.zip).
+
+| PDF | Matching YAML | Page | Grid | Black tag edge | White gap |
+|---|---|---|---|---|---|
+| [Full-size PDF](downloads/targets/april_6x6_88mm_full.pdf) | [88 mm YAML](downloads/targets/april_6x6_88mm.yaml) | 700 × 700 mm | 6 × 6 | 88 mm | 26.4 mm |
+| [A4 PDF](downloads/targets/april_6x6_25mm_A4.pdf) | [25 mm YAML](downloads/targets/april_6x6_25mm_A4.yaml) | 210 × 297 mm | 6 × 6 | 25 mm | 7.5 mm |
+
+Both use tag36h11, IDs 0–35 and `tagSpacing: 0.3`. The ZIP filename's “4x4” does not define the actual tag family. Electronic checks covered page dimensions, all 36 tag bounds and exact tag-code comparison against Kalibr's tag36h11 generator, allowing rotation. See [verification records](downloads/targets/target-verification.json). This does not replace physical measurement or camera detection tests.
+
+### Print and measure
+
+1. Choose the matching PDF/YAML pair. A PDF supplies the printed pattern; YAML describes its geometry.
+2. Print at **100% / actual size** with fit-to-page disabled. The 700 mm page requires a suitable printer; do not reduce it to A4 while retaining 88 mm settings.
+3. Mount it flat on a rigid backing without tape crossing the tags, glare, bending or occlusion.
+4. Measure one tag's **outer black edge**, not the paper, white margin or internal cells.
+5. Measure the white gap between adjacent black outer edges.
+6. Enter measured edge/gap values in **mm** in the app. YAML `tagSize` is **metres**; `tagSpacing` is **gap / edge**, not millimetres. Rows and columns are both 6.
+7. If printing changed the dimensions, update the actual configuration rather than just renaming it.
+
+Camera: keep the headband fixed and move the target. Camera–IMU: keep the target fixed and move the entire headband. Stationary IMU needs no target.
+
+[Kalibr targets](https://github.com/ethz-asl/kalibr/wiki/calibration-targets) · [Official downloads/generator](https://github.com/ethz-asl/kalibr/wiki/downloads) · [Camera–IMU method](https://github.com/ethz-asl/kalibr/wiki/camera-imu-calibration)
+
+The original generation command and complete redistribution-license record were not supplied with the ZIP. Maintainers must check applicable permissions before a formal release; this change does not invent a license.

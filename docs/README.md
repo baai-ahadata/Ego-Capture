@@ -9,19 +9,12 @@ Start with hardware → assembly → release downloads → target printing when 
 | [Release Downloads](releases.md) | Availability, APK, complete Linux ZIP, checksums and installation |
 | [Hardware Setup](hardware.md) | Bill of materials, sourcing, printing, mounting, cables and space |
 | [Assembly](assembly.md) | Both shell designs, step by step with photographs |
-| [Calibration Targets](calibration-targets.md) | Original PDF/YAML pairs, actual-size printing and measurement |
-| [Data Capture App README](capture.md) | Android installation, permissions, short recording and complete backup |
-| [Camera & IMU Calibration App README](calibration.md) | Unified app, three modules, imported data, required YAMLs, logs and result paths |
-| [Data Formats](data-format.md) | File contracts, fields, units and time semantics |
-| [Validation & Limitations](validation.md) | Evidence, tested scope and unproven claims |
-| [Development Guide](development.md) | Source branches, toolchain and contribution workflow |
-| [Troubleshooting](troubleshooting.md) | Symptoms, checks and the first things to try |
-| [Architecture Review](architecture.md) | Modules, data flow and findings |
+| [Capture & data](capture.md) | Android installation, recording, backup, data formats, output tree and troubleshooting |
+| [Camera & IMU calibration](calibration.md) | Unified app, three modules, targets, imported data, required YAMLs, logs and result paths |
+| [Validation & Limitations](validation.md) | Evidence, release gates and unproven claims |
+| [Development Guide](development.md) | Architecture, repository layout, toolchain, build problems and contributions |
 
 English files are the default; Chinese counterparts use the `.zh-CN.md` suffix. Original screenshots may show the older Chinese interface and are captioned accordingly. Dated status, handoff and interface notes were removed in the 2026-12 restructure; they remain in git history.
 
 The [small installer snapshot](downloads/headband-calibration.zip) and [build manifest](downloads/BUILD_MANIFEST.json) describe the bilingual PROCESS-WAIT source. Code20 and the full image-backed installer are built local candidates; public availability is tracked on the download page. Large APKs/images belong in Releases, not Git history.
 
-- [Project Directory Tree](project-tree.md)
-
-- [Capture Output Directory Tree](output-tree.md)

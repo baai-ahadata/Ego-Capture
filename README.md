@@ -69,8 +69,6 @@ recording before calibration is fine if you only want to check the hardware.
 | [Assembly](docs/assembly.md) | Both shell designs, step by step with photographs |
 | [Capture](docs/capture.md) | APK, permissions, recording, copying and checking a take |
 | [Calibration](docs/calibration.md) | Ubuntu app, camera / IMU / joint, targets |
-| [Reference](docs/data-format.md) | Data formats, timestamps, validation, architecture, build |
-| [Troubleshooting](docs/troubleshooting.md) | Symptoms and the first checks to run |
 | [Releases](docs/releases.md) | APK, Linux package, checksums, availability |
 
 Full index: [docs/README.md](docs/README.md).
