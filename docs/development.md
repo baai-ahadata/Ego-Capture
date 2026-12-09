@@ -41,7 +41,7 @@ Code20 was subsequently built on the reference workstation with this toolchain: 
 
 Current PROCESS-WAIT source is on `feat/calibration-bilingual-20261115`. UI catalogs are separate from data; switching does not reload or modify parameters, paths or raw logs.
 
-The checked-in [small installer](downloads/headband-calibration.zip) and [manifest](downloads/BUILD_MANIFEST.json) describe the bilingual PROCESS-WAIT source. The local final package contains code20 plus the full image-backed Linux installer; its hashes must be refreshed together after future source changes. The complete suite also includes a verified historical Kalibr image, whose provenance is retained separately.
+The checked-in [small installer](downloads/headband-calibration.zip) and [manifest](manifests/BUILD_MANIFEST.json) describe the bilingual PROCESS-WAIT source. The local final package contains code20 plus the full image-backed Linux installer; its hashes must be refreshed together after future source changes. The complete suite also includes a verified historical Kalibr image, whose provenance is retained separately.
 
 ```bash
 # Check an existing installer without installing it.
@@ -100,8 +100,8 @@ Ego-Capture/
 └── docs/
     ├── *.md              flat guides, English + .zh-CN
     ├── examples/         assembly, calibration, capture and README media
-    ├── downloads/        installer snapshot, manifest, targets/
-    └── manifests/        source and suite manifests
+    ├── downloads/        installer snapshot, checksum, targets/
+    └── manifests/        build, source and suite manifests
 ```
 
 ## Data handoff

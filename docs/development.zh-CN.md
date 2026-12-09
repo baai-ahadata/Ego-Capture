@@ -107,8 +107,8 @@ Ego-Capture/
 └── docs/
     ├── *.md              扁平文档，中英对照
     ├── examples/         装配、标定、采集与首页素材
-    ├── downloads/        安装包快照、清单、targets/
-    └── manifests/        源码与套件清单
+    ├── downloads/        安装包快照、校验文件、targets/
+    └── manifests/        构建、源码与套件清单
 ```
 
 ## 数据交接

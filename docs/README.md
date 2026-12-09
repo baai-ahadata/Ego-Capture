@@ -16,5 +16,5 @@ Start with hardware → assembly → release downloads → target printing when 
 
 English files are the default; Chinese counterparts use the `.zh-CN.md` suffix. Original screenshots may show the older Chinese interface and are captioned accordingly. Dated status, handoff and interface notes were removed in the 2026-12 restructure; they remain in git history.
 
-The [small installer snapshot](downloads/headband-calibration.zip) and [build manifest](downloads/BUILD_MANIFEST.json) describe the bilingual PROCESS-WAIT source. Code20 and the full image-backed installer are built local candidates; public availability is tracked on the download page. Large APKs/images belong in Releases, not Git history.
+The [small installer snapshot](downloads/headband-calibration.zip) and [build manifest](manifests/BUILD_MANIFEST.json) describe the bilingual PROCESS-WAIT source. Code20 and the full image-backed installer are built local candidates; public availability is tracked on the download page. Large APKs/images belong in Releases, not Git history.
 
