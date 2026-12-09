@@ -1,6 +1,8 @@
 # 硬件与场地准备（Hardware Setup）
 
-[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](hardware.md) · [装配 →](assembly.zh-CN.md)
+[English](hardware.md) | 中文
+
+[文档目录](README.zh-CN.md) | [下一篇：装配](assembly.zh-CN.md)
 
 2UQ2 头环的材料清单、采购与可打印外壳；两版装配实拍在[装配说明](assembly.zh-CN.md)。
 

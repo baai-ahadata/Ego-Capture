@@ -1,6 +1,8 @@
 # 数据采集 App 使用教程（Data Capture App README）
 
-[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](capture.md) · [← 装配](assembly.zh-CN.md) · [标定 →](calibration.zh-CN.md)
+[English](capture.md) | 中文
+
+[文档目录](README.zh-CN.md) | [上一篇：装配](assembly.zh-CN.md) | [下一篇：标定](calibration.zh-CN.md)
 
 > **目前仅支持安卓手机：Android 12 及以上、arm64 64 位，并支持 USB Host / OTG。不支持 iPhone / iOS 和 HarmonyOS NEXT。**
 

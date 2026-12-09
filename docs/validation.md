@@ -1,6 +1,8 @@
 # Validation & Limitations
 
-[← Project README](../README.md) · [Docs index](README.md) · [简体中文](validation.zh-CN.md) · [← Development](development.md)
+English | [中文](validation.zh-CN.md)
+
+[Docs index](README.md) | [Previous: Development](development.md)
 
 Updated 2026-11-15. The current goal is functional workflow verification. A completed calculation is distinct from final calibration quality acceptance. No additional two-hour IMU recording is required to repeat these software checks.
 

@@ -1,6 +1,6 @@
 # 使用教程与部署资料（Documentation & Setup）
 
-[← 项目 README](../README.zh-CN.md) · [English](README.md) · [硬件准备 →](hardware.zh-CN.md)
+[English](README.md) | 中文
 
 首次使用按“硬件准备 → 装配 → 在[项目 README](../README.zh-CN.md#下载)下载安装包 → 标定板（需要时）→ 安装 → 录制与计算 → 保存结果”阅读。普通用户无需克隆源码。手机采集与 Linux 标定各有独立 README，开发与原理资料放在后面。
 

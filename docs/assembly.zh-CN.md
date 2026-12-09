@@ -1,6 +1,8 @@
 # 装配（Assembly）
 
-[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](assembly.md) · [← 硬件准备](hardware.zh-CN.md) · [采集与数据 →](capture.zh-CN.md)
+[English](assembly.md) | 中文
+
+[文档目录](README.zh-CN.md) | [上一篇：硬件准备](hardware.zh-CN.md) | [下一篇：采集与数据](capture.zh-CN.md)
 
 两版试装外壳共用同一套 2UQ2 双目套件：打印一版外壳，按下面的实拍装配。
 相机、排线、固定件和头带完全相同，区别只有外壳几何和步骤顺序。
