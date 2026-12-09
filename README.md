@@ -8,7 +8,7 @@ A low-cost egocentric data-capture setup with the whole workflow accessible:
 a printed shell, an Android capture app and Ubuntu calibration.
 
 - **Low cost** — ≈¥1,200 in parts, phone excluded; no custom machining.
-- **Open & easy** — shell CAD (STEP + STL), capture app, calibration and guides all accessible.
+- **Open source** — capture app Apache-2.0; shell CAD (STEP + STL) CERN-OHL-S-2.0; calibration and guides accessible.
 - **Plug in and record** — one USB-C cable; the phone records, Ubuntu calibrates.
 
 <p align="center">
@@ -118,5 +118,9 @@ separately; keep raw recordings and test builds on the workstation.
 
 ## License
 
-Third-party components retain their respective licenses. The repository currently
-has no single top-level license covering the full project.
+- Android capture app and scripts — [Apache-2.0](LICENSE).
+- Shell CAD (STEP and STL) — [CERN-OHL-S-2.0](LICENSE-hardware).
+- Vendored third-party sources keep their own licences; the YLX-2UQ2 stereo kit is not covered by these licences.
+
+The guides and photographs are published alongside the project for reuse with
+attribution.
