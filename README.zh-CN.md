@@ -44,7 +44,16 @@
 
 ### 1 · 装配头环——约一个下午
 
-![零件、主板、相机与装配完成的头环](docs/examples/readme/build-2x2.jpg)
+<table>
+  <tr>
+    <td><img src="docs/examples/readme/steps/1-board.jpg" alt="主板与排线固定在后盖"><br><strong>主板。</strong>把双目模块固定在后盖，压好两条排线。</td>
+    <td><img src="docs/examples/readme/steps/2-cameras.jpg" alt="相机装进前壳"><br><strong>相机。</strong>各自对准镜头开孔，排线留出弯折余量。</td>
+  </tr>
+  <tr>
+    <td><img src="docs/examples/readme/steps/3-cover.jpg" alt="放下前盖"><br><strong>合壳。</strong>放下前盖，确认 USB-C 插头不顶到开孔。</td>
+    <td><img src="docs/examples/readme/steps/4-closed.jpg" alt="装配完成"><br><strong>完成。</strong>盖好前盖，插上线，确认两路画面。</td>
+  </tr>
+</table>
 
 选 1116 方形或 25° 环形，打印外壳并装配。上面四张图就是完整装配，逐步实拍见[装配说明](docs/assembly.zh-CN.md)。
 

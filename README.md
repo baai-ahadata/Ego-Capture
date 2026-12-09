@@ -48,7 +48,16 @@ host / OTG, and Ubuntu for calibration.
 
 ### 1 · Build the headband — about an afternoon
 
-![Parts, mainboard, cameras and the assembled headband](docs/examples/readme/build-2x2.jpg)
+<table>
+  <tr>
+    <td><img src="docs/examples/readme/steps/1-board.jpg" alt="Board and ribbons fastened to the rear cover"><br><strong>Board.</strong> Fasten the stereo module to the rear cover and latch both ribbons.</td>
+    <td><img src="docs/examples/readme/steps/2-cameras.jpg" alt="Cameras seated in the front shell"><br><strong>Cameras.</strong> One behind each lens opening, ribbon left free to flex.</td>
+  </tr>
+  <tr>
+    <td><img src="docs/examples/readme/steps/3-cover.jpg" alt="Cover lowered over the front shell"><br><strong>Cover.</strong> Lower it and check the USB-C plug clears the opening.</td>
+    <td><img src="docs/examples/readme/steps/4-closed.jpg" alt="Closed headband, cover secured"><br><strong>Done.</strong> Cover secured — plug in and confirm both live views.</td>
+  </tr>
+</table>
 
 Pick 1116 rectangular or 25° curved, print the shells and assemble. The four
 frames above are the whole build; the full photo sequence is in
