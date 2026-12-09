@@ -1,6 +1,6 @@
 # Data Capture App README
 
-[简体中文](capture.zh-CN.md) · [Project overview](../README.md) · [Linux calibration](calibration.md)
+[← Project README](../README.md) · [Docs index](README.md) · [简体中文](capture.zh-CN.md) · [← Assembly](assembly.md) · [Calibration →](calibration.md)
 
 > **Android phones only:** Android 12 or later, arm64-v8a (64-bit), and USB Host / OTG. The APK does not run on iPhone, iOS or HarmonyOS NEXT.
 
@@ -414,3 +414,7 @@ Paths start at the data root displayed by the app. A reused workstation can have
 ```
 
 IMU candidate noise YAML is conditional on adequate fitting evidence. Failed jobs can retain only status/log files. Joint recordings before processing live under camera_imu/<device>/<recording>/. Exact report prefixes may vary for older data; use the displayed result links.
+
+---
+
+[← Assembly](assembly.md) · [Docs index](README.md) · [Calibration →](calibration.md)

@@ -1,6 +1,6 @@
-[English](README.md)
-
 # 使用教程与部署资料（Documentation & Setup）
+
+[← 项目 README](../README.zh-CN.md) · [English](README.md) · [硬件准备 →](hardware.zh-CN.md)
 
 首次使用按“硬件准备 → 装配 → 在[项目 README](../README.zh-CN.md#下载)下载安装包 → 标定板（需要时）→ 安装 → 录制与计算 → 保存结果”阅读。普通用户无需克隆源码。手机采集与 Linux 标定各有独立 README，开发与原理资料放在后面。
 
@@ -16,4 +16,3 @@
 仓库内的[安装包快照](downloads/headband-calibration.zip)与[构建来源](validation.zh-CN.md#构建来源)描述当前双语 PROCESS-WAIT 源码；code20 与完整镜像包已作为公开预发布上传，链接与校验值见[项目 README 的下载章节](../README.zh-CN.md#下载)。
 
 英文文件为默认，中文对应文件使用 `.zh-CN.md` 后缀。带日期的状态、交接和旧界面记录已在 2026-12 的整理中移除，仍可在 git 历史中查到。当前使用步骤以采集、标定两篇为准；数据格式、验证与开发说明并入对应章节。
-

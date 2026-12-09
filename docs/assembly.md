@@ -1,6 +1,6 @@
 # Assembly
 
-[简体中文](assembly.zh-CN.md) · [Hardware setup](README.md) · [Project overview](../README.md)
+[← Project README](../README.md) · [Docs index](README.md) · [简体中文](assembly.zh-CN.md) · [← Hardware](hardware.md) · [Capture →](capture.md)
 
 Two trial-fit designs share one 2UQ2 stereo kit: print one set of shells, then
 follow the photographs. Both sets use the same cameras, ribbons, fasteners and
@@ -93,3 +93,6 @@ Check for pinched cables, then secure the shell and strap. Connect the phone and
 
 </details>
 
+---
+
+[← Hardware](hardware.md) · [Docs index](README.md) · [Capture →](capture.md)

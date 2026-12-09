@@ -1,6 +1,6 @@
 # Development Guide
 
-[简体中文](development.zh-CN.md) · [Project overview](../README.md)
+[← Project README](../README.md) · [Docs index](README.md) · [简体中文](development.zh-CN.md) · [← Calibration](calibration.md) · [Validation →](validation.md)
 
 Ordinary users should use [Downloads](../README.md#downloads). This repository owns Android capture; [Ego-Calib-Tools](https://github.com/EgoOneLabs/Ego-Calib-Tools) owns Linux calibration. Android source/documentation and Linux source are reviewed in their respective repository branches/PRs, without automatic merges to main.
 
@@ -115,3 +115,7 @@ backup.
 If Gradle fails before compilation, check JDK 17 and the SDK/NDK paths, first-time
 dependency downloads and whether the environment can open local sockets. Keep
 `local.properties` machine-local and never commit signing keys.
+
+---
+
+[← Calibration](calibration.md) · [Docs index](README.md) · [Validation →](validation.md)

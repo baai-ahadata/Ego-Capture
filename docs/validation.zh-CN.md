@@ -1,6 +1,6 @@
 # 已验证能力与边界（Validation & Limitations）
 
-[English](validation.md) · [项目主页](../README.zh-CN.md)
+[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](validation.md) · [← 开发说明](development.zh-CN.md)
 
 更新：2026-11-15。本阶段验证功能流程能否运行，计算完成与标定质量验收分别记录。不要求为了重复软件测试再录两小时 IMU。
 
@@ -58,3 +58,7 @@
 ## 问题反馈
 
 提供版本、设备/系统、操作、可见错误与结果路径，先发小复核包/日志，私人原始大数据单独保留。文件及路径证明流程完成，不等于质量验收。独立联合结果复核保持可选、默认折叠。
+
+---
+
+[← 开发说明](development.zh-CN.md) · [文档目录](README.zh-CN.md)

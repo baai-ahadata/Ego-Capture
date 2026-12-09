@@ -1,8 +1,6 @@
-[English](calibration.md)
-
-> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[下载章节](../README.zh-CN.md#下载)。
-
 # 相机与 IMU 标定 App 使用教程（Camera & IMU Calibration App README）
+
+[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](calibration.md) · [← 采集与数据](capture.zh-CN.md) · [开发说明 →](development.zh-CN.md)
 
 本文只介绍 Linux 统一标定工具。手机 App 的安装、日常录制和数据导出请看[数据采集 App README（Data Capture App）](capture.zh-CN.md)。
 
@@ -405,3 +403,7 @@ BAG 约定话题为 `/cam0/image_raw`、`/cam1/image_raw`；联合 BAG 另含 `/
 [Kalibr 标定板说明](https://github.com/ethz-asl/kalibr/wiki/calibration-targets) · [官方板下载与生成器](https://github.com/ethz-asl/kalibr/wiki/downloads) · [联合标定说明](https://github.com/ethz-asl/kalibr/wiki/camera-imu-calibration)
 
 原始生成命令及第三方图案的再分发许可未随 ZIP 提供，本次不新增许可声明；维护者发布前应核对相关许可。公开文件检查不代表对任何打印机、镜头或标定精度的通用验收。
+
+---
+
+[← 采集与数据](capture.zh-CN.md) · [文档目录](README.zh-CN.md) · [开发说明 →](development.zh-CN.md)

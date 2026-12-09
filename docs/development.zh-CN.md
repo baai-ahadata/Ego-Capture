@@ -1,5 +1,7 @@
 # 开发与源码说明（Development Guide）
 
+[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](development.md) · [← 标定](calibration.zh-CN.md) · [验证与边界 →](validation.zh-CN.md)
+
 本仓库维护 Android 采集 App。Linux 标定工具由 Ego-Calib-Tools 维护，本仓库提供配套教程和可校验的程序快照，Android 源码和文档在同一候选分支检查，Linux 另仓库提交。
 
 ## 1 选择对应版本
@@ -117,3 +119,7 @@ Ego-Capture/
 ## 构建问题
 
 Gradle 在编译前失败时，检查 JDK 17、SDK/NDK 路径、首次依赖下载和环境能否创建本地套接字。`local.properties` 只保留在本机，不要提交签名密钥。
+
+---
+
+[← 标定](calibration.zh-CN.md) · [文档目录](README.zh-CN.md) · [验证与边界 →](validation.zh-CN.md)

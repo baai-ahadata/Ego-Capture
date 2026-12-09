@@ -1,8 +1,6 @@
-[English](hardware.md)
-
 # 硬件与场地准备（Hardware Setup）
 
-[项目首页](../README.zh-CN.md) · [装配](assembly.zh-CN.md)
+[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](hardware.md) · [装配 →](assembly.zh-CN.md)
 
 2UQ2 头环的材料清单、采购与可打印外壳；两版装配实拍在[装配说明](assembly.zh-CN.md)。
 
@@ -69,3 +67,6 @@ Linux 初次安装建议至少预留 30 GiB，供环境下载、合并和导入�
 
 [返回项目总览（Project Overview）](../README.zh-CN.md)
 
+---
+
+[文档目录](README.zh-CN.md) · [装配 →](assembly.zh-CN.md)

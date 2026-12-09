@@ -1,6 +1,6 @@
 # Documentation & Setup
 
-[简体中文](README.zh-CN.md) · [Project overview](../README.md)
+[← Project README](../README.md) · [简体中文](README.zh-CN.md) · [Hardware →](hardware.md)
 
 Start with hardware → assembly → downloads in the [project README](../README.md#downloads) → target printing when needed → installation → recording/calculation → backup. Ordinary users do not need to clone source.
 
@@ -16,4 +16,3 @@ Start with hardware → assembly → downloads in the [project README](../README
 English files are the default; Chinese counterparts use the `.zh-CN.md` suffix. Original screenshots may show the older Chinese interface and are captioned accordingly. Dated status, handoff and interface notes were removed in the 2026-12 restructure; they remain in git history.
 
 The [small installer snapshot](downloads/headband-calibration.zip) and [build provenance](validation.md#build-provenance) describe the bilingual PROCESS-WAIT source. Code20 and the full image-backed installer are published as public pre-releases; links and checksums live in the [project README Downloads](../README.md#downloads). Large APKs and images belong in Releases, not Git history.
-

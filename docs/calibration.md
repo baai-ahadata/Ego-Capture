@@ -1,6 +1,6 @@
 # Camera & IMU Calibration App README
 
-[简体中文](calibration.zh-CN.md) · [Project overview](../README.md) · [Phone capture](capture.md)
+[← Project README](../README.md) · [Docs index](README.md) · [简体中文](calibration.zh-CN.md) · [← Capture](capture.md) · [Development →](development.md)
 
 One Linux app handles **Camera**, **stationary IMU analysis** and **Camera–IMU calibration**. Connect the headband directly to Linux, not through the phone app. The current pre-release is `20261115-PROCESS-WAIT`, with English as the default and a Chinese switch. It has passed all three existing-data calculation workflows on the reference workstation; the complete installer is available as a public pre-release.
 
@@ -371,3 +371,7 @@ Camera: keep the headband fixed and move the target. Camera–IMU: keep the targ
 [Kalibr targets](https://github.com/ethz-asl/kalibr/wiki/calibration-targets) · [Official downloads/generator](https://github.com/ethz-asl/kalibr/wiki/downloads) · [Camera–IMU method](https://github.com/ethz-asl/kalibr/wiki/camera-imu-calibration)
 
 The original generation command and complete redistribution-license record were not supplied with the ZIP. Maintainers must check applicable permissions before a formal release; this change does not invent a license.
+
+---
+
+[← Capture](capture.md) · [Docs index](README.md) · [Development →](development.md)

@@ -1,8 +1,6 @@
-[English](capture.md)
-
-> **当前预发布版本：** Android code20 已构建；Linux `20261115-PROCESS-WAIT` 已完成三项已有数据计算测试。两款 App 均以英文为首次使用默认语言，并保留中英切换及已保存偏好。新版已由 Blue88ight 公开为预发布版，安装文件和状态见[下载章节](../README.zh-CN.md#下载)。
-
 # 数据采集 App 使用教程（Data Capture App README）
+
+[← 项目 README](../README.zh-CN.md) · [文档目录](README.zh-CN.md) · [English](capture.md) · [← 装配](assembly.zh-CN.md) · [标定 →](calibration.zh-CN.md)
 
 > **目前仅支持安卓手机：Android 12 及以上、arm64 64 位，并支持 USB Host / OTG。不支持 iPhone / iOS 和 HarmonyOS NEXT。**
 
@@ -429,3 +427,7 @@ Android/data/com.egouvc.phone/files/
 ```
 
 IMU 噪声候选 YAML 在拟合依据充分时生成。失败任务可能只有状态和日志。联合原始录制位于 camera_imu/<device>/<recording>/。旧数据的报告前缀可能不同，以页面链接为准。
+
+---
+
+[← 装配](assembly.zh-CN.md) · [文档目录](README.zh-CN.md) · [标定 →](calibration.zh-CN.md)

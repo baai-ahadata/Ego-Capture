@@ -1,6 +1,6 @@
 # Hardware Setup
 
-[简体中文](hardware.zh-CN.md) · [Project overview](../README.md) · [Assembly](assembly.md)
+[← Project README](../README.md) · [Docs index](README.md) · [简体中文](hardware.zh-CN.md) · [Assembly →](assembly.md)
 
 Bill of materials, sourcing and printable shells for the 2UQ2 headband. The
 [assembly guide](assembly.md) has the step-by-step photographs for both designs.
@@ -62,3 +62,6 @@ For stationary IMU recording, disable sleep, maintain power, use a stable surfac
 
 Next: [Assembly](assembly.md), [Downloads](../README.md#downloads), [Calibration targets](calibration.md#11-calibration-targets), [Capture](capture.md), or [Calibration](calibration.md).
 
+---
+
+[Docs index](README.md) · [Assembly →](assembly.md)
